@@ -1,0 +1,419 @@
+/* ==========================================================================
+   CRIMSON LOOM — Anti-Mainstream Morphing Dynamic Island Navbar
+   ========================================================================== */
+.loom-backdrop {
+  position: fixed; inset: 0; z-index: 88;
+  background-color: rgba(12, 13, 18, 0.54);
+  backdrop-filter: blur(6px);
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.32s var(--ease-out);
+}
+.loom-backdrop.open { opacity: 1; pointer-events: auto; }
+
+.loom-header {
+  position: sticky; top: 10px; z-index: 95;
+  width: min(1020px, calc(100% - 48px));
+  margin: 12px auto 12px;
+  display: flex; justify-content: center;
+  pointer-events: none;
+}
+
+.loom-shell {
+  position: relative;
+  width: 100%;
+  border-radius: 13px;
+  background-color: rgba(24, 26, 34, 0.86);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 14px 36px -18px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+  pointer-events: auto;
+  transition:
+    width 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 0.45s var(--ease-out),
+    border-color 0.3s ease,
+    background-color 0.3s ease,
+    box-shadow 0.4s ease;
+}
+
+.loom-shell.is-compact {
+  width: min(700px, 100%);
+  border-radius: 15px;
+  background-color: rgba(21, 23, 30, 0.93);
+  border-color: rgba(230, 30, 67, 0.28);
+  box-shadow: 0 20px 44px -14px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(230, 30, 67, 0.08);
+}
+
+.loom-shell.is-expanded {
+  width: min(880px, 100%);
+  border-radius: 16px;
+  background-color: rgba(22, 24, 32, 0.96);
+  border-color: rgba(230, 30, 67, 0.44);
+  box-shadow: 0 28px 64px -16px rgba(0, 0, 0, 0.86), 0 0 28px -12px rgba(230, 30, 67, 0.26);
+}
+
+.loom-bar {
+  position: relative;
+  height: 44px;
+  padding: 0 10px 0 12px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 10px;
+}
+
+.loom-canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 0;
+}
+
+.loom-tick {
+  position: absolute; width: 8px; height: 8px; pointer-events: none; z-index: 2;
+  opacity: 0.75; transition: opacity 0.3s ease;
+}
+.loom-tick.tl { top: 4px; left: 4px; border-top: 1.5px solid var(--crimson); border-left: 1.5px solid var(--crimson); border-top-left-radius: 2px; }
+.loom-tick.br { bottom: 4px; right: 4px; border-bottom: 1.5px solid var(--crimson); border-right: 1.5px solid var(--crimson); border-bottom-right-radius: 2px; }
+.loom-shell.is-expanded .loom-tick.br { opacity: 0; }
+
+/* Left Wing: Crest + Mechanical Rolling Chapter Tag */
+.loom-left {
+  position: relative; z-index: 2;
+  display: flex; align-items: center; gap: 10px;
+  min-width: 0;
+}
+
+.loom-brand {
+  display: inline-flex; align-items: center; gap: 8px;
+  flex-shrink: 0;
+}
+.loom-crest {
+  position: relative; width: 28px; height: 28px;
+  display: grid; place-items: center; flex-shrink: 0;
+}
+.loom-crest img {
+  width: 24px; height: 24px; border-radius: 50%; object-fit: cover;
+  border: 1px solid rgba(230, 30, 67, 0.45);
+}
+.loom-orbit {
+  position: absolute; inset: 0; border-radius: 50%;
+  border: 1px solid transparent;
+  border-top-color: var(--crimson);
+  border-right-color: rgba(230, 30, 67, 0.35);
+  animation: loomSpin 7s linear infinite;
+}
+@keyframes loomSpin { to { transform: rotate(360deg); } }
+
+.loom-wordmark {
+  font-family: var(--font-brand); font-size: 13px; font-weight: 700;
+  letter-spacing: 0.22em; color: var(--ink);
+  max-width: 82px; overflow: hidden; white-space: nowrap;
+  transition: max-width 0.45s var(--ease-out), opacity 0.3s ease;
+}
+.loom-shell.is-compact:not(.is-expanded) .loom-wordmark {
+  max-width: 0; opacity: 0;
+}
+
+.loom-sep {
+  width: 1px; height: 14px; background-color: rgba(255, 255, 255, 0.12);
+  flex-shrink: 0;
+}
+
+.loom-chapter {
+  display: inline-flex; align-items: center; gap: 7px;
+  height: 16px; overflow: hidden;
+  font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.12em;
+  color: var(--ink-2);
+}
+.ruby-nav {
+  width: 6.5px; height: 6.5px; flex-shrink: 0;
+  animation: rubySpin3D 5s ease-in-out infinite;
+}
+.loom-chapter-track {
+  display: flex; flex-direction: column;
+  height: 16px;
+  transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.loom-chapter-track span {
+  height: 16px; line-height: 16px; white-space: nowrap;
+}
+
+/* Center Spine: Interactive Silk-Node Chapters */
+.loom-nodes {
+  position: relative; z-index: 2;
+  display: inline-flex; align-items: center; gap: 2px;
+  height: 30px; padding: 2px;
+  border-radius: 9px;
+  background-color: rgba(15, 16, 22, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.loom-clasp {
+  position: absolute; top: 2px; bottom: 2px; left: 0; width: 0; z-index: 0;
+  border-radius: 7px;
+  background-color: rgba(230, 30, 67, 0.14);
+  border: 1px solid rgba(230, 30, 67, 0.55);
+  box-shadow: 0 0 14px -4px rgba(230, 30, 67, 0.45), inset 0 1px 0 rgba(255, 210, 220, 0.16);
+  transition: transform 0.48s cubic-bezier(0.34, 1.38, 0.64, 1), width 0.48s cubic-bezier(0.34, 1.38, 0.64, 1);
+  pointer-events: none;
+}
+.clasp-pin {
+  position: absolute; left: 50%; width: 12px; height: 1.5px;
+  transform: translateX(-50%); background-color: var(--crimson);
+}
+.clasp-pin.top { top: -1px; }
+.clasp-pin.bot { bottom: -1px; }
+
+.loom-node-sep { display: none; }
+.loom-node {
+  position: relative; z-index: 1;
+  display: inline-flex; align-items: center; gap: 5px;
+  height: 100%; padding: 0 11px; border-radius: 7px;
+  font-size: 11px; font-weight: 500; color: var(--ink-2);
+  transition: color 0.25s ease;
+}
+.loom-node em {
+  font-style: normal; font-size: 9.5px; color: var(--crimson); opacity: 0.52;
+  transition: opacity 0.25s ease;
+}
+.loom-node:hover { color: var(--ink); }
+.loom-node.active { color: var(--ink); font-weight: 600; }
+.loom-node.active em { opacity: 1; }
+
+/* Right Wing: Cart Pill + Index Trigger + WhatsApp */
+.loom-right {
+  position: relative; z-index: 2;
+  display: flex; align-items: center; justify-content: flex-end; gap: 6px;
+}
+
+.loom-cart-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  height: 28px; padding: 0 9px; border-radius: 8px;
+  background-color: rgba(230, 30, 67, 0.16);
+  border: 1px solid rgba(230, 30, 67, 0.55);
+  color: var(--ink); font-family: var(--font-mono); font-size: 10.5px; font-weight: 600;
+  transition: background-color 0.2s ease;
+}
+.loom-cart-btn[hidden] { display: none; }
+.loom-cart-btn:hover { background-color: var(--crimson); color: #ffffff; }
+.loom-cart-dot {
+  width: 5px; height: 5px; border-radius: 50%; background-color: var(--crimson);
+}
+.loom-cart-btn:hover .loom-cart-dot { background-color: #ffffff; }
+
+.loom-deck-btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  height: 28px; padding: 0 10px; border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--ink-2); font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease;
+}
+.loom-deck-btn:hover { color: var(--ink); border-color: rgba(255, 255, 255, 0.24); }
+.loom-shell.is-expanded .loom-deck-btn {
+  background-color: rgba(230, 30, 67, 0.16);
+  border-color: var(--crimson);
+  color: var(--ink);
+}
+
+.deck-glyph {
+  position: relative; width: 10px; height: 10px;
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.deck-glyph i {
+  display: block; width: 4px; height: 4px; border-radius: 1px;
+  background-color: var(--ink-2);
+  transition: background-color 0.25s ease, transform 0.35s var(--ease-out);
+}
+.deck-glyph i:nth-child(2), .deck-glyph i:nth-child(3) { background-color: var(--crimson); }
+.loom-shell.is-expanded .deck-glyph { transform: rotate(45deg); }
+.loom-shell.is-expanded .deck-glyph i { background-color: var(--crimson); }
+
+.loom-wa {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 28px; padding: 0 11px; border-radius: 8px;
+  background-color: var(--crimson); color: #ffffff;
+  font-size: 11px; font-weight: 600;
+  transition: background-color 0.25s ease;
+}
+.loom-wa:hover { background-color: var(--crimson-hover); }
+.loom-wa svg { width: 12px; height: 12px; flex-shrink: 0; }
+.loom-wa-arr { font-style: normal; font-size: 10.5px; opacity: 0.85; }
+
+/* Woven Scroll Progress Filament along Bottom of Top Bar */
+.loom-progress {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 1.5px;
+  background-color: var(--crimson);
+  transform-origin: left center; transform: scaleX(0);
+  box-shadow: 0 0 8px rgba(230, 30, 67, 0.75);
+  pointer-events: none; z-index: 3;
+}
+
+/* Unfolding Dynamic Command Deck */
+.loom-deck {
+  display: grid; grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+}
+.loom-shell.is-expanded .loom-deck {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.loom-deck-inner { overflow: hidden; }
+
+.deck-grid {
+  padding: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  display: grid;
+  grid-template-columns: 205px 1fr 215px;
+  gap: 12px;
+}
+
+/* Col 1: Editorial Visual + Chapter List */
+.deck-visual {
+  position: relative; height: 100%; min-height: 152px;
+  border-radius: 10px; overflow: hidden;
+  border: 1px solid var(--line-strong);
+  background-color: #111217;
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: 9px;
+}
+.deck-visual img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: center 22%; opacity: 0.56;
+}
+.deck-visual-shade {
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom, rgba(18, 19, 25, 0.55) 0%, rgba(18, 19, 25, 0.92) 100%);
+}
+.deck-visual-tag {
+  position: relative; z-index: 1; align-self: flex-start;
+  padding: 2px 7px; border-radius: 5px;
+  background-color: rgba(21, 22, 27, 0.78);
+  border: 1px solid rgba(230, 30, 67, 0.36);
+  font-family: var(--font-mono); font-size: 8.5px; letter-spacing: 0.1em; color: var(--ink);
+}
+.deck-chapters {
+  position: relative; z-index: 1;
+  display: flex; flex-direction: column; gap: 4px;
+}
+.deck-chap {
+  display: flex; align-items: center; gap: 7px;
+  padding: 6px 8px; border-radius: 7px;
+  background-color: rgba(21, 22, 27, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 11px; color: var(--ink-2);
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+.deck-chap em { font-style: normal; font-size: 9.5px; color: var(--crimson); }
+.deck-chap span { flex: 1; }
+.deck-chap i { font-style: normal; font-size: 10px; opacity: 0.5; }
+.deck-chap:hover, .deck-chap.active {
+  color: var(--ink);
+  border-color: rgba(230, 30, 67, 0.5);
+  background-color: rgba(230, 30, 67, 0.14);
+}
+.deck-chap.active i { opacity: 1; color: var(--crimson); }
+
+/* Col 2: Quick Katalog Filter & Product Shortcuts */
+.deck-catalog {
+  display: flex; flex-direction: column; gap: 8px;
+  padding: 10px; border-radius: 10px;
+  background-color: rgba(16, 17, 23, 0.72);
+  border: 1px solid var(--line);
+}
+.deck-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.deck-head small, .deck-label {
+  font-family: var(--font-mono); font-size: 8.5px; letter-spacing: 0.12em; color: var(--ink-3);
+}
+.deck-filters {
+  display: inline-flex; gap: 3px; padding: 2px; border-radius: 7px;
+  background-color: var(--surface); border: 1px solid var(--line);
+}
+.deck-pill {
+  padding: 3px 8px; border-radius: 5px;
+  font-size: 10px; font-weight: 500; color: var(--ink-2);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.deck-pill:hover { color: var(--ink); }
+.deck-pill.active { background-color: var(--crimson); color: #ffffff; }
+
+.deck-products { display: flex; flex-direction: column; gap: 6px; }
+.deck-prod {
+  width: 100%; text-align: left;
+  display: flex; align-items: center; gap: 9px;
+  padding: 7px 9px; border-radius: 8px;
+  background-color: var(--surface); border: 1px solid var(--line);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.deck-prod:hover { border-color: rgba(230, 30, 67, 0.52); background-color: var(--surface-2); }
+.deck-prod img {
+  width: 40px; height: 28px; border-radius: 5px; object-fit: cover;
+  border: 1px solid var(--line); flex-shrink: 0; background-color: #111217;
+}
+.deck-prod-info { flex: 1; min-width: 0; }
+.deck-prod-info strong {
+  display: block; font-size: 11.5px; font-weight: 600; color: var(--ink);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.deck-prod-info small {
+  display: block; font-family: var(--font-mono); font-size: 9.5px; color: var(--ink-2);
+}
+.deck-prod-badge {
+  padding: 2px 6px; border-radius: 4px;
+  background-color: rgba(230, 30, 67, 0.14);
+  border: 1px solid rgba(230, 30, 67, 0.35);
+  font-family: var(--font-mono); font-size: 8.5px; color: var(--crimson);
+  flex-shrink: 0;
+}
+
+/* Col 3: Direct Actions Hub */
+.deck-actions {
+  display: flex; flex-direction: column; gap: 8px;
+  padding: 10px; border-radius: 10px;
+  background-color: rgba(16, 17, 23, 0.72);
+  border: 1px solid var(--line);
+}
+.deck-wa-card {
+  flex: 1;
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 11px; border-radius: 8px;
+  background-color: rgba(230, 30, 67, 0.12);
+  border: 1px solid rgba(230, 30, 67, 0.42);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+.deck-wa-card:hover { background-color: var(--crimson); border-color: var(--crimson); }
+.deck-wa-ico {
+  width: 30px; height: 30px; border-radius: 8px;
+  background-color: #25D366; color: #ffffff;
+  display: grid; place-items: center; flex-shrink: 0;
+}
+.deck-wa-ico svg { width: 15px; height: 15px; }
+.deck-wa-copy { flex: 1; min-width: 0; }
+.deck-wa-copy strong { display: block; font-size: 11.5px; font-weight: 600; color: var(--ink); }
+.deck-wa-copy small { display: block; font-size: 9.5px; color: var(--ink-2); }
+.deck-wa-card:hover .deck-wa-copy small { color: rgba(255, 255, 255, 0.85); }
+.deck-wa-arr { font-style: normal; font-size: 12px; color: var(--ink); }
+
+.deck-util-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.deck-util {
+  text-align: left; padding: 8px 9px; border-radius: 8px;
+  background-color: var(--surface); border: 1px solid var(--line);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.deck-util:hover { border-color: rgba(230, 30, 67, 0.45); background-color: var(--surface-2); }
+.deck-util-k {
+  display: block; font-family: var(--font-mono); font-size: 8px; letter-spacing: 0.1em;
+  color: var(--ink-3); margin-bottom: 2px;
+}
+.deck-util strong { display: block; font-size: 10.5px; font-weight: 600; color: var(--ink); }
+
+.arrow-swap { position: relative; display: inline-grid; place-items: center; width: 12px; height: 12px; overflow: hidden; line-height: 1; }
+.arrow-swap i { font-style: normal; grid-area: 1 / 1; transition: transform 0.35s var(--ease-out); }
+.arrow-swap i:last-child { transform: translate(-120%, 120%); }
+a:hover .arrow-swap i:first-child, button:hover .arrow-swap i:first-child { transform: translate(120%, -120%); }
+a:hover .arrow-swap i:last-child, button:hover .arrow-swap i:last-child { transform: translate(0, 0); }
+

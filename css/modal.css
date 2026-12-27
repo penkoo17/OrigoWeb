@@ -1,0 +1,329 @@
+/* ==========================================================================
+   Floating Interactive Cart Dock
+   ========================================================================== */
+.cart-dock {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  z-index: 110;
+  width: min(460px, calc(100vw - 28px));
+  padding: 10px 12px 10px 14px;
+  border-radius: 999px;
+  background-color: rgba(28, 30, 38, 0.94);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--crimson);
+  box-shadow: 0 22px 48px -16px rgba(0, 0, 0, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  transform: translate(-50%, 140%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.45s var(--ease-spring), opacity 0.3s ease;
+}
+
+.cart-dock.show {
+  transform: translate(-50%, 0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.cart-info { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.cart-count {
+  width: 28px; height: 28px; border-radius: 50%;
+  background-color: var(--crimson); color: #ffffff;
+  font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+  display: grid; place-items: center; flex-shrink: 0;
+}
+.cart-text { min-width: 0; }
+.cart-text strong { display: block; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cart-text small { display: block; font-size: 10px; color: var(--ink-2); }
+
+.cart-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.cart-clear {
+  width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line-strong);
+  color: var(--ink-2); font-size: 15px; display: grid; place-items: center;
+  transition: border-color 0.2s, color 0.2s;
+}
+.cart-clear:hover { border-color: var(--crimson); color: var(--ink); }
+
+/* Shared Buttons */
+.btn-crimson, .btn-line {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  height: 40px; padding: 0 18px; border-radius: 999px; font-size: 12px; font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.3s var(--ease-out);
+}
+.btn-xs { height: 32px; padding: 0 14px; font-size: 11px; }
+.btn-crimson { background-color: var(--crimson); color: #ffffff; }
+.btn-crimson:hover { background-color: var(--crimson-hover); }
+.btn-line { border: 1px solid var(--line-strong); color: var(--ink); }
+.btn-line:hover { border-color: var(--ink); }
+.wide { width: 100%; }
+
+/* ==========================================================================
+   Anti-Mainstream Crimson Dossier — Split-Stage Artifact Modal (PC & Mobile)
+   ========================================================================== */
+.drawer-backdrop {
+  position: fixed; inset: 0; z-index: 140;
+  background-color: rgba(10, 11, 16, 0.74); backdrop-filter: blur(10px);
+  opacity: 0; pointer-events: none; transition: opacity 0.32s var(--ease-out);
+}
+.drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+
+.dossier {
+  position: fixed; top: 50%; left: 50%; z-index: 150;
+  width: min(740px, calc(100vw - 32px));
+  max-height: min(470px, calc(100vh - 36px));
+  background-color: rgba(23, 25, 33, 0.97);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 16px;
+  box-shadow: 0 32px 80px -20px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(230, 30, 67, 0.12);
+  overflow: hidden;
+  opacity: 0; pointer-events: none;
+  transform: translate(-50%, -46%) scale(0.96);
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+}
+.dossier.open {
+  opacity: 1; pointer-events: auto;
+  transform: translate(-50%, -50%) scale(1);
+}
+.dossier .corner { z-index: 6; }
+
+.dossier-grid {
+  display: grid;
+  grid-template-columns: 295px 1fr;
+  height: 100%;
+  max-height: inherit;
+}
+
+/* Left Artifact Stage */
+.dossier-stage {
+  position: relative;
+  background-color: #101117;
+  border-right: 1px solid var(--line);
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: 14px;
+  min-height: 390px;
+  overflow: hidden;
+}
+.dossier-art { position: absolute; inset: 0; }
+.dossier-art img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: opacity 0.22s ease;
+}
+.dossier-art img.swapping { opacity: 0.25; }
+.dossier-art-shade {
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom, rgba(14, 15, 21, 0.58) 0%, rgba(14, 15, 21, 0.12) 45%, rgba(14, 15, 21, 0.88) 100%);
+  pointer-events: none;
+}
+.dossier-threads {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none;
+}
+
+.dossier-stage-top {
+  position: relative; z-index: 2;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.drawer-badge {
+  padding: 3px 8px; border-radius: 5px;
+  background-color: var(--crimson);
+  font-family: var(--font-mono); font-size: 9px; font-weight: 600; letter-spacing: 0.08em;
+  color: #ffffff;
+}
+.dossier-kanji {
+  padding: 3px 7px; border-radius: 5px;
+  background-color: rgba(21, 22, 27, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: var(--font-mono); font-size: 8.5px; letter-spacing: 0.1em; color: var(--ink-2);
+}
+
+.dossier-big-code {
+  position: absolute; right: 14px; bottom: 48px; z-index: 1;
+  font-family: var(--font-serif); font-style: italic; font-size: 64px; line-height: 0.85;
+  color: rgba(242, 239, 234, 0.12); pointer-events: none;
+}
+
+.dossier-pager {
+  position: relative; z-index: 2;
+  display: inline-flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 4px; border-radius: 9px;
+  background-color: rgba(21, 22, 27, 0.84);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+.pager-btn {
+  width: 26px; height: 26px; border-radius: 6px;
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--line);
+  color: var(--ink); font-size: 12px;
+  display: grid; place-items: center;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.pager-btn:hover { border-color: var(--crimson); background-color: rgba(230, 30, 67, 0.16); }
+.pager-count {
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; color: var(--ink-2);
+}
+
+/* Right Interactive Order Dossier */
+.dossier-main {
+  display: flex; flex-direction: column; min-width: 0; max-height: inherit;
+}
+
+.dossier-top {
+  height: 44px; padding: 0 14px 0 18px;
+  border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: space-between; flex-shrink: 0;
+}
+.dossier-id { display: inline-flex; align-items: center; gap: 8px; }
+.drawer-code {
+  font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.14em; color: var(--ink-2);
+}
+.drawer-close {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 26px; padding: 0 8px; border-radius: 7px;
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--line-strong); color: var(--ink-2);
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+.drawer-close:hover { border-color: var(--crimson); color: var(--ink); }
+.close-esc { font-family: var(--font-mono); font-size: 8.5px; letter-spacing: 0.1em; opacity: 0.7; }
+.drawer-close svg { width: 12px; height: 12px; }
+
+.dossier-scroll {
+  flex: 1; overflow-y: auto;
+  padding: 16px 18px 14px;
+}
+.drawer-cat {
+  font-family: var(--font-mono); font-size: 8.5px; letter-spacing: 0.14em;
+  color: var(--crimson); display: block; margin-bottom: 4px;
+}
+.dossier-scroll h2 { font-size: 19px; line-height: 1.2; margin-bottom: 11px; }
+
+.dossier-ribbon {
+  display: flex; align-items: center; gap: 14px;
+  padding: 9px 12px; border-radius: 10px;
+  background-color: rgba(16, 17, 23, 0.78);
+  border: 1px solid var(--line);
+  margin-bottom: 12px;
+}
+.ribbon-item small {
+  display: block; font-family: var(--font-mono); font-size: 8px; letter-spacing: 0.12em;
+  color: var(--ink-3); margin-bottom: 2px;
+}
+.ribbon-item strong { font-size: 12.5px; font-weight: 600; color: var(--ink); }
+.ribbon-div { width: 1px; height: 24px; background-color: var(--line-strong); }
+.ribbon-speed { display: inline-flex; align-items: center; gap: 6px; }
+.ribbon-speed i {
+  width: 6px; height: 6px; border-radius: 50%; background-color: var(--crimson);
+  box-shadow: 0 0 8px rgba(230, 30, 67, 0.8);
+}
+
+.drawer-desc { font-size: 11.5px; line-height: 1.55; color: var(--ink-2); margin-bottom: 13px; }
+
+.dossier-pick[hidden], .dossier-note-wrap[hidden], .dossier-act[hidden] { display: none; }
+.dossier-pick { margin-bottom: 11px; }
+.pick-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin-bottom: 7px;
+}
+.pick-head small {
+  font-family: var(--font-mono); font-size: 8.5px; letter-spacing: 0.12em; color: var(--ink-3);
+}
+.pick-head span {
+  font-family: var(--font-mono); font-size: 9px; color: var(--crimson); opacity: 0.9;
+}
+
+.drawer-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.pick-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 10px; border-radius: 7px;
+  background-color: var(--bg); border: 1px solid var(--line-strong);
+  font-family: var(--font-mono); font-size: 10px; color: var(--ink-2);
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+.pick-chip i {
+  width: 5px; height: 5px; border-radius: 1px; transform: rotate(45deg);
+  background-color: rgba(255, 255, 255, 0.18);
+  transition: background-color 0.2s ease;
+}
+.pick-chip:hover { color: var(--ink); border-color: rgba(230, 30, 67, 0.45); }
+.pick-chip.selected {
+  background-color: rgba(230, 30, 67, 0.16);
+  border-color: var(--crimson); color: var(--ink);
+}
+.pick-chip.selected i { background-color: var(--crimson); box-shadow: 0 0 6px rgba(230, 30, 67, 0.9); }
+
+.dossier-note-wrap { margin-bottom: 2px; }
+.dossier-note {
+  width: 100%; height: 32px; padding: 0 11px; border-radius: 8px;
+  background-color: rgba(15, 16, 22, 0.85);
+  border: 1px solid var(--line);
+  color: var(--ink); font-family: var(--font-sans); font-size: 11px;
+  outline: none; transition: border-color 0.2s ease;
+}
+.dossier-note::placeholder { color: var(--ink-3); }
+.dossier-note:focus { border-color: rgba(230, 30, 67, 0.55); }
+
+.dossier-foot {
+  padding: 12px 16px; border-top: 1px solid var(--line);
+  display: flex; align-items: center; gap: 7px; flex-shrink: 0;
+  background-color: rgba(18, 20, 27, 0.72);
+}
+.dossier-wa {
+  flex: 1; height: 34px; padding: 0 14px; border-radius: 9px;
+  background-color: var(--crimson); color: #ffffff;
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  font-size: 11.5px; font-weight: 600; white-space: nowrap;
+  transition: background-color 0.22s ease;
+}
+.dossier-wa:hover { background-color: var(--crimson-hover); }
+.dossier-wa svg { width: 13px; height: 13px; flex-shrink: 0; }
+.dossier-wa i { font-style: normal; font-size: 11px; }
+
+.dossier-act {
+  height: 34px; padding: 0 11px; border-radius: 9px;
+  background-color: var(--surface); border: 1px solid var(--line-strong);
+  color: var(--ink-2); font-size: 11px; font-weight: 600; white-space: nowrap;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+.dossier-act:hover { border-color: var(--ink); color: var(--ink); }
+.dossier-act.in-cart {
+  background-color: rgba(230, 30, 67, 0.14);
+  border-color: var(--crimson); color: var(--ink);
+}
+
+@media (max-width: 720px) {
+  .dossier {
+    width: calc(100vw - 20px);
+    max-height: 86vh;
+    border-radius: 14px;
+  }
+  .dossier-grid { grid-template-columns: 1fr; }
+  .dossier-stage {
+    min-height: 116px; height: 116px; padding: 9px 10px;
+    border-right: none; border-bottom: 1px solid var(--line);
+  }
+  .dossier-art img { object-position: center; }
+  .dossier-big-code { right: 12px; bottom: 8px; font-size: 42px; }
+  .dossier-pager { padding: 3px; gap: 6px; align-self: flex-start; }
+  .pager-btn { width: 22px; height: 22px; font-size: 11px; }
+  .pager-count { font-size: 9px; }
+
+  .dossier-top { height: 36px; padding: 0 10px 0 12px; }
+  .close-esc { display: none; }
+  .dossier-scroll { padding: 11px 12px 10px; }
+  .dossier-scroll h2 { font-size: 15.5px; margin-bottom: 8px; }
+  .dossier-ribbon { padding: 7px 10px; gap: 10px; margin-bottom: 9px; }
+  .ribbon-item strong { font-size: 11px; }
+  .drawer-desc { font-size: 10.5px; margin-bottom: 10px; }
+  .pick-chip { padding: 4px 8px; font-size: 9.5px; }
+  .dossier-note { height: 30px; font-size: 10.5px; }
+  .dossier-foot { padding: 9px 10px; gap: 5px; }
+  .dossier-wa { height: 32px; padding: 0 10px; font-size: 10.5px; }
+  .dossier-act { height: 32px; padding: 0 9px; font-size: 10px; }
+}
+

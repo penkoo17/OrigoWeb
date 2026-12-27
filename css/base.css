@@ -1,0 +1,116 @@
+/* ==========================================================================
+   ORIGO × CHISA (WuWa) — Rich Anti-Mainstream Interactive Digital Storefront
+   - Compact 80%-zoom feel at native 100% on PC + ultra-compact 2-col on Mobile
+   - Velvety Charcoal-Gray (#15161B / #1C1E26) + Chisa Crimson (#E61E43)
+   - Zero marquee, zero generic filler lists. 4 rich interactive chapters.
+   ========================================================================== */
+
+:root {
+  --bg: #15161b;
+  --surface: #1c1e26;
+  --surface-2: #232631;
+  --ink: #f2efea;
+  --ink-2: #a09ea8;
+  --ink-3: #6c6a76;
+  --line: rgba(255, 255, 255, 0.085);
+  --line-strong: rgba(255, 255, 255, 0.17);
+  --crimson: #e61e43;
+  --crimson-deep: #9b0f28;
+  --crimson-hover: #c91738;
+
+  --font-brand: 'Cinzel', Georgia, serif;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+
+body {
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink);
+  background-color: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+body.drawer-open { overflow: hidden; }
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.03em; line-height: 1.08; }
+.hidden { display: none !important; }
+.star { font-style: normal; color: var(--crimson); }
+
+.wrap { width: min(1020px, calc(100% - 48px)); margin-inline: auto; }
+
+.corner { position: absolute; width: 11px; height: 11px; pointer-events: none; z-index: 5; }
+.corner.tl { top: 0; left: 0; border-top: 1.5px solid var(--crimson); border-left: 1.5px solid var(--crimson); }
+.corner.tr { top: 0; right: 0; border-top: 1.5px solid var(--crimson); border-right: 1.5px solid var(--crimson); }
+.corner.bl { bottom: 0; left: 0; border-bottom: 1.5px solid var(--crimson); border-left: 1.5px solid var(--crimson); }
+.corner.br { bottom: 0; right: 0; border-bottom: 1.5px solid var(--crimson); border-right: 1.5px solid var(--crimson); }
+
+/* ==========================================================================
+   Cinematic ORIGO Loading Curtain (00% -> 100%)
+   ========================================================================== */
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 240;
+  background-color: #111217;
+  display: grid;
+  place-items: center;
+  transition: transform 0.85s var(--ease-out), opacity 0.55s ease;
+}
+.loader.done { transform: translateY(-100%); opacity: 0; pointer-events: none; }
+
+.loader-slash {
+  position: absolute; left: 0; right: 0; top: 50%; height: 1px;
+  background-color: rgba(230, 30, 67, 0.35);
+  transform: scaleX(0); transform-origin: left center;
+  animation: loaderLine 0.8s var(--ease-out) forwards;
+}
+@keyframes loaderLine { to { transform: scaleX(1); } }
+
+.loader-core {
+  position: relative; z-index: 2;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  background-color: #111217; padding: 18px 34px;
+}
+.loader-emblem { position: relative; width: 60px; height: 60px; display: grid; place-items: center; margin-bottom: 4px; }
+.loader-ring { position: absolute; inset: -7px; border-radius: 50%; border: 1px dashed rgba(230, 30, 67, 0.65); animation: spinSlow 9s linear infinite; }
+.loader-emblem img { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--crimson); }
+.loader-title { font-family: var(--font-brand); font-size: 17px; font-weight: 700; letter-spacing: 0.34em; padding-left: 0.34em; }
+.loader-track { width: 120px; height: 1.5px; background-color: rgba(255, 255, 255, 0.1); overflow: hidden; margin-top: 2px; }
+.loader-track i { display: block; width: 100%; height: 100%; background-color: var(--crimson); transform-origin: left center; transform: scaleX(0); }
+.loader-pct { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; color: var(--crimson); }
+@keyframes spinSlow { to { transform: rotate(360deg); } }
+
+/* ==========================================================================
+   Background Grid, Chisa Canvas, Scroll Line & Diamond Reticle Cursor
+   ========================================================================== */
+.bg-grid {
+  position: fixed; inset: 0;
+  width: min(1020px, calc(100% - 48px)); margin-inline: auto;
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  pointer-events: none; z-index: 0;
+}
+.bg-grid span { border-left: 1px solid rgba(255, 255, 255, 0.028); }
+.bg-grid span:last-child { border-right: 1px solid rgba(255, 255, 255, 0.028); }
+
+.chisa-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+main, .footer { position: relative; z-index: 2; }
+main { flex: 1; }
+
+.scroll-line { display: none; }
+

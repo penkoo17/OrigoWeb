@@ -1,0 +1,373 @@
+/* ==========================================================================
+   Responsive (Ultra-Compact Mobile!)
+   ========================================================================== */
+@media (max-width: 880px) {
+  .compact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .chisa-card { grid-column: span 2; min-height: 170px; }
+  .archive { grid-template-columns: 1fr; }
+  .deck-grid { grid-template-columns: 1fr 1fr; }
+  .deck-actions { grid-column: span 2; }
+  .loom-sep, .loom-chapter { display: none; }
+}
+
+@media (max-width: 600px) {
+  .wrap, .bg-grid { width: calc(100% - 20px); }
+
+  /* Mobile Floating Pill Bottom Navbar — Same Smooth Morph & Expand Animation as PC */
+  .loom-header {
+    position: fixed; top: auto; bottom: 20px; left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 20px);
+    margin: 0; z-index: 105;
+  }
+  .loom-shell {
+    width: min(336px, 95%);
+    border-radius: 20px;
+    display: flex; flex-direction: column-reverse;
+    box-shadow: 0 18px 42px -8px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(230, 30, 67, 0.22);
+    transition:
+      width 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      border-radius 0.45s var(--ease-out),
+      border-color 0.3s ease,
+      background-color 0.3s ease,
+      box-shadow 0.4s ease;
+  }
+  .loom-shell.is-compact {
+    width: min(308px, 88%);
+    border-radius: 20px;
+  }
+  .loom-shell.is-expanded {
+    width: 100%;
+    border-radius: 16px;
+  }
+  .loom-tick { display: none; }
+
+  .loom-bar {
+    height: 40px; padding: 0 7px 0 8px;
+    grid-template-columns: auto 1fr auto;
+    gap: 5px;
+  }
+  .loom-progress { top: 0; bottom: auto; }
+  .loom-left { gap: 0; }
+  .loom-wordmark, .loom-sep, .loom-chapter { display: none; }
+  .loom-crest { width: 22px; height: 22px; }
+  .loom-crest img { width: 18px; height: 18px; }
+
+  .loom-nodes {
+    display: inline-flex; justify-self: center;
+    height: 25px; padding: 2px; border-radius: 7px; gap: 1px;
+  }
+  .loom-node-sep {
+    display: inline-block; width: 1px; height: 12px; margin: 0 3px;
+    background-color: rgba(230, 30, 67, 0.45);
+    flex-shrink: 0;
+  }
+  .loom-node { padding: 0 7px; gap: 3px; font-size: 9.5px; border-radius: 5px; }
+  .loom-node em { font-size: 8px; }
+  .loom-clasp { border-radius: 5px; }
+  .clasp-pin { width: 9px; }
+
+  .loom-right { gap: 4px; }
+  .loom-cart-btn { height: 25px; padding: 0 6px; font-size: 9.5px; border-radius: 6px; }
+  .loom-deck-btn { height: 25px; padding: 0 7px; gap: 0; border-radius: 6px; }
+  .deck-btn-label { display: none; }
+  .loom-wa { height: 25px; padding: 0 7px; border-radius: 6px; }
+  .loom-wa svg { width: 11px; height: 11px; }
+  .loom-wa span, .loom-wa-arr { display: none; }
+
+  /* Compact Horizontal Command Deck Unfolding Upward */
+  .deck-grid {
+    grid-template-columns: 1fr; padding: 8px; gap: 7px;
+    border-top: none; border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .deck-actions { grid-column: auto; padding: 7px; gap: 6px; }
+  .deck-visual { min-height: 0; padding: 7px; gap: 6px; }
+  .deck-chapters { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+  .deck-chap { padding: 5px 6px; gap: 4px; font-size: 9.5px; justify-content: center; }
+  .deck-chap i { display: none; }
+  .deck-chap span { flex: 0 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .deck-catalog { padding: 7px; gap: 6px; }
+  .deck-pill { padding: 2px 6px; font-size: 9px; }
+  .deck-products { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+  .deck-prod { padding: 6px; gap: 6px; }
+  .deck-prod img { width: 28px; height: 22px; }
+  .deck-prod-info strong { font-size: 9.5px; }
+  .deck-prod-info small { font-size: 8px; }
+  .deck-prod-badge { display: none; }
+
+  .deck-wa-card { padding: 7px 8px; gap: 7px; }
+  .deck-wa-ico { width: 24px; height: 24px; border-radius: 6px; }
+  .deck-wa-ico svg { width: 12px; height: 12px; }
+  .deck-wa-copy strong { font-size: 10px; }
+  .deck-wa-copy small { font-size: 8.5px; }
+  .deck-util { padding: 6px 7px; }
+  .deck-util-k { font-size: 7px; }
+  .deck-util strong { font-size: 9.5px; }
+
+  .hero { padding: 10px 0 10px; }
+  .ink-splatter { width: 140px; right: -16px; top: -6px; }
+  .banner-card {
+    aspect-ratio: 2.15 / 1; min-height: 152px; padding: 11px 14px 13px; border-radius: 13px;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%);
+  }
+  .banner-img { object-position: 60% center; }
+  .hud-pill { padding: 3px 8px; font-size: 8px; }
+  .hero-copy h1 { font-size: 20px; }
+  .scroll-cue { height: 24px; padding: 0 9px; font-size: 8px; }
+
+  .catalog { margin-bottom: 14px; }
+  .section-bar { margin-bottom: 10px; gap: 10px; }
+  .sec-title-wrap h2 { font-size: 16px; }
+  .filter-tab { padding: 4px 9px; font-size: 9.5px; }
+
+  /* Compact 2-column mobile catalog */
+  .compact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .product-card { border-radius: 10px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%); }
+  .card-media { aspect-ratio: 16 / 11; }
+  .badge { top: 6px; left: 6px; padding: 2px 5px; font-size: 7px; }
+  .add-btn { top: 6px; right: 6px; width: 22px; height: 22px; font-size: 12px; }
+  .card-code { bottom: 5px; right: 7px; font-size: 16px; }
+  .card-body { padding: 8px 9px 9px; }
+  .card-cat { font-size: 7px; margin-bottom: 2px; }
+  .card-title { font-size: 11.5px; line-height: 1.2; margin-bottom: 3px; }
+  .card-desc { font-size: 9px; line-height: 1.38; margin-bottom: 6px; }
+  .card-tags { display: none; }
+  .card-foot { padding-top: 6px; gap: 4px; flex-wrap: wrap; }
+  .card-price { font-size: 9.5px; }
+  .card-btns .mini-line { display: none; }
+  .mini-btn { height: 21px; padding: 0 7px; font-size: 8.5px; }
+  .mini-btn svg { width: 9.5px; height: 9.5px; }
+
+  /* Mobile-Specific Need More Card (Wide Chisa Image + Crisp Thin Frame) */
+  .chisa-card {
+    grid-column: span 2;
+    min-height: 112px; padding: 10px 12px; border-radius: 10px;
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+  .chisa-card img { object-position: center 28%; opacity: 0.78; }
+  .chisa-top { font-size: 7.5px; padding-bottom: 5px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+  .chisa-bottom { padding-top: 6px; }
+  .chisa-bottom small { font-size: 7px; margin-bottom: 2px; }
+  .chisa-bottom h3 { font-size: 16.5px; margin-bottom: 2px; }
+  .chisa-bottom p { font-size: 9px; margin-bottom: 6px; }
+  .chisa-wa-cta { height: 22px; padding: 0 9px; font-size: 8.5px; }
+  .chisa-wa-cta svg { width: 10px; height: 10px; }
+
+  /* Mobile Tab Separation:
+     - Home / Katalog tab ends cleanly at Sharp. Direct. Minimal. (.muse-panel)
+     - Payment tab (from navbar) exclusively shows compact Alur Order + Metode Pembayaran (.manifesto) */
+  .archive {
+    position: relative;
+    gap: 0; margin-bottom: 16px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.09);
+  }
+  .archive::before {
+    content: ""; position: absolute; top: -1px; left: 0;
+    width: 44px; height: 1.5px; background-color: var(--crimson);
+  }
+
+  .muse-panel, .muse-visual {
+    height: 270px; min-height: 270px; max-height: 270px;
+    border-radius: 12px;
+  }
+  .muse-panel {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .muse-panel .corner.tl, .muse-panel .corner.br { display: block; }
+  .muse-visual img { object-position: center 10%; }
+  .muse-top { padding: 8px 10px; }
+  .muse-bottom {
+    padding: 8px 11px;
+    background: linear-gradient(to top, rgba(16, 17, 23, 0.88), rgba(16, 17, 23, 0));
+  }
+  .muse-bottom small { font-size: 7px; }
+  .muse-bottom h3 { font-size: 15px; }
+  .muse-dot { width: 20px; height: 20px; font-size: 8px; }
+
+  /* Hide Payment section while on Home/Katalog tab on Mobile */
+  .manifesto { display: none; }
+
+  /* Active Mobile Payment Tab View (Triggered via Navbar "Payment") */
+  body.mobile-pay-tab .hero,
+  body.mobile-pay-tab .catalog,
+  body.mobile-pay-tab .muse-panel {
+    display: none;
+  }
+  body.mobile-pay-tab .archive {
+    padding-top: 14px;
+    border-top: none;
+    margin-bottom: 18px;
+  }
+  body.mobile-pay-tab .archive::before { display: none; }
+  body.mobile-pay-tab .manifesto {
+    display: flex;
+    width: 100%;
+    max-width: 100%;
+    margin-inline: auto;
+    gap: 10px;
+    padding-top: 0;
+    border-top: none;
+    animation: payTabIn 0.32s var(--ease-out);
+  }
+  @keyframes payTabIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Anti-Mainstream Mobile Payment Editorial Header */
+  body.mobile-pay-tab .m-pay-hero {
+    position: relative;
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 10px;
+    height: 82px; padding: 11px 13px;
+    border-radius: 12px; overflow: hidden;
+    background-color: #101117;
+    border: 1px solid rgba(230, 30, 67, 0.36);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
+  }
+  .m-pay-hero img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: center 28%; opacity: 0.62;
+  }
+  .m-pay-hero-shade {
+    position: absolute; inset: 0;
+    background: linear-gradient(95deg, rgba(16, 17, 23, 0.92) 0%, rgba(16, 17, 23, 0.42) 55%, rgba(16, 17, 23, 0.85) 100%);
+  }
+  .m-pay-hero-copy, .m-pay-hero-tag { position: relative; z-index: 2; }
+  .m-pay-hero-copy small {
+    display: block; font-family: var(--font-mono); font-size: 7.5px; letter-spacing: 0.14em;
+    color: var(--crimson); margin-bottom: 2px;
+  }
+  .m-pay-hero-copy h3 {
+    font-size: 18px; line-height: 1.05; font-weight: 700; color: var(--ink);
+  }
+  .m-pay-hero-copy h3 span {
+    font-family: var(--font-serif); font-style: italic; font-weight: 600; color: var(--crimson);
+  }
+  .m-pay-hero-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 8px; border-radius: 7px;
+    background-color: rgba(21, 22, 27, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    font-family: var(--font-mono); font-size: 8.5px; letter-spacing: 0.08em; color: var(--ink);
+  }
+
+  /* Interactive Pickable Payment Tiles on Mobile */
+  body.mobile-pay-tab .pay-tile { cursor: pointer; transition: border-color 0.2s ease, background-color 0.2s ease; }
+  body.mobile-pay-tab .pay-tile.is-picked {
+    border-color: var(--crimson);
+    background-color: rgba(230, 30, 67, 0.14);
+  }
+
+  /* Bottom Assurance Bento + Interactive Direct WA Confirmation Bar */
+  body.mobile-pay-tab .m-pay-extra {
+    display: flex; flex-direction: column; gap: 9px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .m-pay-rules {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px;
+  }
+  .m-pay-rule {
+    padding: 9px 10px; border-radius: 10px;
+    background-color: var(--surface);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .m-pay-rule small {
+    display: block; font-family: var(--font-mono); font-size: 7px; letter-spacing: 0.12em;
+    color: var(--crimson); margin-bottom: 3px;
+  }
+  .m-pay-rule strong {
+    display: block; font-size: 10.5px; font-weight: 600; color: var(--ink); margin-bottom: 2px;
+  }
+  .m-pay-rule p {
+    font-size: 8.5px; line-height: 1.38; color: var(--ink-2);
+  }
+
+  .m-pay-bar {
+    display: flex; align-items: center; gap: 6px;
+  }
+  .m-pay-wa {
+    flex: 1; height: 36px; padding: 0 12px; border-radius: 10px;
+    background-color: var(--crimson); color: #ffffff;
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    font-size: 11px; font-weight: 600; white-space: nowrap;
+  }
+  .m-pay-wa svg { width: 13px; height: 13px; flex-shrink: 0; }
+  .m-pay-wa i { font-style: normal; font-size: 10.5px; }
+  .m-pay-copy {
+    height: 36px; padding: 0 12px; border-radius: 10px;
+    background-color: var(--surface); border: 1px solid var(--line-strong);
+    color: var(--ink); font-family: var(--font-mono); font-size: 9.5px; font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .m-blade { border-radius: 11px; border-color: rgba(255, 255, 255, 0.09); }
+  .m-head {
+    padding: 7px 10px 6px; gap: 7px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    margin-bottom: 6px;
+  }
+  .m-content { padding: 0 10px 9px; }
+  .manifesto .m-blade:first-child .m-content { padding-bottom: 10px; }
+  .manifesto .m-blade:first-child .spine-flow { padding-top: 4px; gap: 5px; }
+  .manifesto .m-blade:last-child .m-head { padding: 7px 10px 6px; }
+  .manifesto .m-blade:last-child .m-content { padding: 0 10px 9px; }
+  .manifesto .m-blade:last-child .pay-grid { padding-top: 2px; gap: 5px; }
+  .manifesto .m-blade:last-child .pay-tile { padding: 6px 7px; gap: 6px; }
+
+  .m-roman { font-size: 15px; width: 16px; }
+  .m-meta small { font-size: 6.8px; }
+  .m-meta strong { font-size: 11.5px; }
+  .m-indicator { width: 20px; height: 20px; }
+  .m-indicator .ruby-gem { width: 7px; height: 7px; }
+
+  .spine-flow { gap: 5px; padding-left: 17px; }
+  .spine-step { padding: 2px 0; }
+  .spine-step + .spine-step {
+    padding-top: 6px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+  }
+  .spine-node { left: -17px; width: 14px; height: 14px; }
+  .spine-head { gap: 4px; margin-bottom: 1px; }
+  .spine-num { font-size: 7.5px; }
+  .spine-copy strong { font-size: 10px; }
+  .spine-copy p { font-size: 8.5px; line-height: 1.35; }
+
+  .pay-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+  .pay-tile {
+    padding: 6px 7px; gap: 6px; border-radius: 8px;
+    border-color: rgba(255, 255, 255, 0.07);
+  }
+  .pay-icon { width: 22px; height: 22px; border-radius: 6px; }
+  .pay-icon.ic-qris svg { width: 13px; height: 13px; }
+  .pay-info strong { font-size: 9.5px; margin-bottom: 1px; }
+  .pay-info small { font-size: 7.5px; line-height: 1.24; }
+
+  /* Mobile Footer with Thin Top Divider + Bottom Padding for Floating Pill Navbar */
+  .footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.09);
+    padding: 11px 0 76px;
+  }
+  .footer-brand span { font-size: 10.5px; }
+  .footer-brand small, .footer-link { font-size: 10px; }
+
+  /* Multi-Item Order Dock Pinned to TOP on Mobile (Zero Collision with Bottom Navbar) */
+  .cart-dock {
+    top: 10px; bottom: auto;
+    border-radius: 13px; padding: 8px 10px;
+    transform: translate(-50%, -140%);
+  }
+  .cart-dock.show { transform: translate(-50%, 0); }
+  .cart-text small { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader, .chisa-canvas, .loom-canvas { display: none !important; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

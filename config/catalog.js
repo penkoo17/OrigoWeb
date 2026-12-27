@@ -1,0 +1,46 @@
+/* ==========================================================================
+   ORIGO — DAFTAR KATALOG PRODUK (TAMBAH / EDIT / HAPUS PRODUK DI SINI)
+   --------------------------------------------------------------------------
+   Cara pakai:
+   1. Taruh foto produk di folder "assets/products/" (contoh: "canva.jpg")
+   2. Tambah objek baru di dalam array CATALOG di bawah ini:
+      - id          : angka unik berurutan (1, 2, 3, ...)
+      - code        : nomor tampilan ("01", "02", "03", ...)
+      - category    : "paid" (tombol Order WA) | "free" (tombol Download)
+      - hasVariants : true (tampilkan pilihan varian) | false (sembunyikan)
+      - tags        : daftar varian (contoh: ["1 Bulan", "1 Tahun"]) atau []
+      - downloadUrl : link download langsung (khusus category: "free")
+      - image       : path foto di folder "assets/products/nama-file.jpg"
+   ========================================================================== */
+const CATALOG = [
+  {
+    id: 1,
+    code: "01",
+    title: "Origo Remote Panel",
+    category: "paid",
+    label: "Paid",
+    badge: "PAID",
+    speed: "Instant",
+    price: "Mulai Rp 5.000",
+    hasVariants: true,
+    tags: ["Windows10", "Lifetime", "Windows11", "7days Trial"],
+    image: "assets/products/OrigoPanelhd.png",
+    desc: "Panel remote dengan fitur untuk keperluan aim Freefire mu."
+  }
+
+  ,{
+    id: 2,
+    code: "02",
+    title: "Optimizer tools",
+    category: "free",
+    label: "Free",
+    badge: "FREE",
+    speed: "Langsung Download",
+    price: "Gratis",
+    hasVariants: false,
+    tags: [],
+    downloadUrl: "https://www.mediafire.com/file/q9dstmfrq0wxdub/Free_Optimizer.7z/file",
+    image: "assets/products/Optimizer.png",
+    desc: "Beberapa Tools optimizer untuk optimisasi pc kamu! (gunakan christitus tools terlebih dahulu)"
+  }
+];
