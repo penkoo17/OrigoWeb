@@ -40,7 +40,7 @@ const CATALOG = [
     hasVariants: false,
     tags: [],
     downloadUrl: "https://www.mediafire.com/file/q9dstmfrq0wxdub/Free_Optimizer.7z/file",
-    image: "assets/products/Optimizer.png",
+    image: "assets/products/optimizer.png",
     desc: "Beberapa Tools optimizer untuk optimisasi pc kamu! (gunakan christitus tools terlebih dahulu)"
   }
 ];
