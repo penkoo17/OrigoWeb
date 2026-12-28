@@ -59,4 +59,51 @@ const CATALOG = [
     image: "assets/products/mc.png",
     desc: "Beberapa Tools optimizer untuk optimisasi pc kamu! (gunakan christitus tools terlebih dahulu)"
   }
+
+  ,{
+    id: 4,
+    code: "04",
+    title: "Origo Stream Panel",
+    category: "paid",
+    label: "Paid",
+    badge: "PAID",
+    speed: "Instant",
+    price: "Mulai Rp 7.000",
+    hasVariants: true,
+    tags: ["LifeTimme", "7days", "14days", "30days"],
+    image: "assets/origo/streamm.png",
+    desc: "Stream panel External dengan tecnology hiding procces untuk kebutuhan aim freefire mu!"
+  }
+
+  ,{
+    id: 5,
+    code: "05",
+    title: "ZytronCRack By BangTohirr",
+    category: "free",
+    label: "Free",
+    badge: "FREE",
+    speed: "Langsung Download",
+    price: "Gratis",
+    hasVariants: false,
+    tags: [],
+    downloadUrl: "https://sub2unlock.com/0vl6SN",
+    image: "assets/origo/crack.png",
+    desc: "Mod Freefire Android dengan banyak menu, yang di crack oleh bang tohirr"
+  }
+
+  ,{
+    id: 6,
+    code: "06",
+    title: "Xmod Mlbb crackk",
+    category: "free",
+    label: "Free",
+    badge: "FREE",
+    speed: "Langsung Download",
+    price: "Gratis",
+    hasVariants: false,
+    tags: [],
+    downloadUrl: "https://sub2unlock.com/Gp0Mqo",
+    image: "assets/origo/xmod.png",
+    desc: "Mod menu ml dengan banyak menu di dalamnya, termasuk fitur unclock skinn dan auto aim. versi crack yaa"
+  }
 ];

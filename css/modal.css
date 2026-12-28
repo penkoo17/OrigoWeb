@@ -63,267 +63,454 @@
 .wide { width: 100%; }
 
 /* ==========================================================================
-   Anti-Mainstream Crimson Dossier — Split-Stage Artifact Modal (PC & Mobile)
+   Chisa Crimson Archive Dossier — Single-Product Detail Modal (PC & Mobile)
+   100% Unified Obsidian-Crimson Palette + Subtle Chisa Anime Atmosphere
    ========================================================================== */
 .drawer-backdrop {
   position: fixed; inset: 0; z-index: 140;
-  background-color: rgba(10, 11, 16, 0.74); backdrop-filter: blur(10px);
-  opacity: 0; pointer-events: none; transition: opacity 0.32s var(--ease-out);
+  background-color: rgba(9, 10, 15, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.3s var(--ease-out);
 }
 .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
 
 .dossier {
   position: fixed; top: 50%; left: 50%; z-index: 150;
-  width: min(740px, calc(100vw - 32px));
-  max-height: min(470px, calc(100vh - 36px));
-  background-color: rgba(23, 25, 33, 0.97);
-  border: 1px solid rgba(255, 255, 255, 0.11);
+  width: min(748px, calc(100vw - 36px));
+  max-height: min(440px, calc(100vh - 36px));
+  display: flex; flex-direction: column;
+  background-color: #151720;
+  border: 1px solid rgba(230, 30, 67, 0.42);
   border-radius: 16px;
-  box-shadow: 0 32px 80px -20px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(230, 30, 67, 0.12);
+  clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
+  box-shadow: 0 36px 84px -18px rgba(0, 0, 0, 0.92), 0 0 42px -16px rgba(230, 30, 67, 0.35);
   overflow: hidden;
   opacity: 0; pointer-events: none;
-  transform: translate(-50%, -46%) scale(0.96);
-  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+  transform: translate(-50%, -45%) scale(0.95);
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease;
 }
 .dossier.open {
   opacity: 1; pointer-events: auto;
   transform: translate(-50%, -50%) scale(1);
 }
-.dossier .corner { z-index: 6; }
 
-.dossier-grid {
-  display: grid;
-  grid-template-columns: 295px 1fr;
-  height: 100%;
-  max-height: inherit;
+/* Ambient Chisa Anime Layer + Animated Crimson Silk Threads */
+.dos-anime-bg {
+  position: absolute; inset: 0; z-index: 0;
+  pointer-events: none; overflow: hidden;
 }
-
-/* Left Artifact Stage */
-.dossier-stage {
-  position: relative;
-  background-color: #101117;
-  border-right: 1px solid var(--line);
-  display: flex; flex-direction: column; justify-content: space-between;
-  padding: 14px;
-  min-height: 390px;
-  overflow: hidden;
+.dos-anime-bg img {
+  position: absolute; right: 0; top: 0;
+  width: 56%; height: 100%;
+  object-fit: cover; object-position: center 24%;
+  opacity: 0.44;
+  filter: saturate(1.12) contrast(1.06);
 }
-.dossier-art { position: absolute; inset: 0; }
-.dossier-art img {
-  width: 100%; height: 100%; object-fit: cover;
-  transition: opacity 0.22s ease;
-}
-.dossier-art img.swapping { opacity: 0.25; }
-.dossier-art-shade {
+.dos-anime-vignette {
   position: absolute; inset: 0;
-  background: linear-gradient(to bottom, rgba(14, 15, 21, 0.58) 0%, rgba(14, 15, 21, 0.12) 45%, rgba(14, 15, 21, 0.88) 100%);
-  pointer-events: none;
+  background:
+    linear-gradient(90deg, #151720 44%, rgba(21, 23, 32, 0.78) 62%, rgba(21, 23, 32, 0.36) 100%),
+    linear-gradient(to top, rgba(16, 17, 24, 0.88) 0%, rgba(16, 17, 24, 0.14) 55%, rgba(16, 17, 24, 0.68) 100%);
 }
-.dossier-threads {
+.dos-silk-svg {
   position: absolute; inset: 0; width: 100%; height: 100%;
+  opacity: 0.36;
+}
+.dos-silk {
+  stroke-dasharray: 980;
+  stroke-dashoffset: 980;
+  transition: stroke-dashoffset 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
+}
+.dossier.open .dos-silk { stroke-dashoffset: 0; }
+
+.dos-laser {
+  position: absolute; top: 0; left: 16px; right: 0; height: 2px; z-index: 5;
+  background: linear-gradient(90deg, var(--crimson) 0%, rgba(230, 30, 67, 0.45) 55%, transparent 100%);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.08s;
   pointer-events: none;
 }
+.dossier.open .dos-laser { transform: scaleX(1); }
 
-.dossier-stage-top {
+/* Unified Slim Anime HUD Topbar */
+.dos-head {
   position: relative; z-index: 2;
-  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  height: 44px; padding: 0 13px 0 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  background-color: rgba(15, 16, 23, 0.72);
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  flex-shrink: 0;
+}
+.dos-head-id { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.drawer-code {
+  font-family: var(--font-mono); font-size: 9.5px; font-weight: 600;
+  letter-spacing: 0.14em; color: var(--ink-2);
 }
 .drawer-badge {
-  padding: 3px 8px; border-radius: 5px;
-  background-color: var(--crimson);
-  font-family: var(--font-mono); font-size: 9px; font-weight: 600; letter-spacing: 0.08em;
-  color: #ffffff;
+  padding: 2.5px 8px; border-radius: 5px;
+  background-color: rgba(230, 30, 67, 0.2);
+  border: 1px solid rgba(230, 30, 67, 0.65);
+  font-family: var(--font-mono); font-size: 8px; font-weight: 700; letter-spacing: 0.1em;
+  color: var(--ink);
 }
-.dossier-kanji {
-  padding: 3px 7px; border-radius: 5px;
-  background-color: rgba(21, 22, 27, 0.72);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  font-family: var(--font-mono); font-size: 8.5px; letter-spacing: 0.1em; color: var(--ink-2);
-}
-
-.dossier-big-code {
-  position: absolute; right: 14px; bottom: 48px; z-index: 1;
-  font-family: var(--font-serif); font-style: italic; font-size: 64px; line-height: 0.85;
-  color: rgba(242, 239, 234, 0.12); pointer-events: none;
+.drawer-badge.is-free {
+  background-color: rgba(242, 239, 234, 0.1);
+  border-color: rgba(242, 239, 234, 0.34);
+  color: var(--ink);
 }
 
-.dossier-pager {
-  position: relative; z-index: 2;
-  display: inline-flex; align-items: center; justify-content: space-between; gap: 8px;
-  padding: 4px; border-radius: 9px;
-  background-color: rgba(21, 22, 27, 0.84);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-}
-.pager-btn {
-  width: 26px; height: 26px; border-radius: 6px;
-  background-color: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--line);
-  color: var(--ink); font-size: 12px;
-  display: grid; place-items: center;
-  transition: border-color 0.2s ease, background-color 0.2s ease;
-}
-.pager-btn:hover { border-color: var(--crimson); background-color: rgba(230, 30, 67, 0.16); }
-.pager-count {
-  font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; color: var(--ink-2);
-}
-
-/* Right Interactive Order Dossier */
-.dossier-main {
-  display: flex; flex-direction: column; min-width: 0; max-height: inherit;
-}
-
-.dossier-top {
-  height: 44px; padding: 0 14px 0 18px;
-  border-bottom: 1px solid var(--line);
-  display: flex; align-items: center; justify-content: space-between; flex-shrink: 0;
-}
-.dossier-id { display: inline-flex; align-items: center; gap: 8px; }
-.drawer-code {
-  font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.14em; color: var(--ink-2);
-}
 .drawer-close {
-  display: inline-flex; align-items: center; gap: 6px;
-  height: 26px; padding: 0 8px; border-radius: 7px;
-  background-color: rgba(255, 255, 255, 0.03);
-  border: 1px solid var(--line-strong); color: var(--ink-2);
-  transition: border-color 0.2s ease, color 0.2s ease;
+  display: inline-flex; align-items: center; gap: 5px;
+  height: 27px; padding: 0 9px; border-radius: 7px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--ink-2);
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
 }
-.drawer-close:hover { border-color: var(--crimson); color: var(--ink); }
-.close-esc { font-family: var(--font-mono); font-size: 8.5px; letter-spacing: 0.1em; opacity: 0.7; }
-.drawer-close svg { width: 12px; height: 12px; }
+.drawer-close:hover {
+  border-color: var(--crimson); background-color: rgba(230, 30, 67, 0.18); color: var(--ink);
+}
+.close-esc { font-family: var(--font-mono); font-size: 8px; letter-spacing: 0.1em; opacity: 0.8; }
+.drawer-close svg { width: 11px; height: 11px; }
 
-.dossier-scroll {
-  flex: 1; overflow-y: auto;
-  padding: 16px 18px 14px;
+/* PC Balanced 2-Column Stage */
+.dos-grid {
+  position: relative; z-index: 2;
+  flex: 1; min-height: 0;
+  display: grid;
+  grid-template-columns: 372px 1fr;
 }
-.drawer-cat {
-  font-family: var(--font-mono); font-size: 8.5px; letter-spacing: 0.14em;
-  color: var(--crimson); display: block; margin-bottom: 4px;
-}
-.dossier-scroll h2 { font-size: 19px; line-height: 1.2; margin-bottom: 11px; }
 
-.dossier-ribbon {
-  display: flex; align-items: center; gap: 14px;
-  padding: 9px 12px; border-radius: 10px;
-  background-color: rgba(16, 17, 23, 0.78);
-  border: 1px solid var(--line);
-  margin-bottom: 12px;
+/* Left Visual Chamber + Telemetry Pair */
+.dos-media-col {
+  padding: 15px 15px 16px 16px;
+  border-right: 1px solid rgba(255, 255, 255, 0.07);
+  background-color: rgba(12, 13, 19, 0.46);
+  display: flex; flex-direction: column; justify-content: center; gap: 11px;
 }
-.ribbon-item small {
-  display: block; font-family: var(--font-mono); font-size: 8px; letter-spacing: 0.12em;
+
+.dos-frame {
+  position: relative;
+  display: block; width: 100%;
+  padding: 6px;
+  border-radius: 12px;
+  background-color: rgba(10, 11, 16, 0.92);
+  border: 1px solid rgba(230, 30, 67, 0.32);
+  box-shadow: 0 20px 38px -18px rgba(0, 0, 0, 0.95);
+  text-align: left;
+  transition: border-color 0.25s ease;
+}
+.dos-frame:hover { border-color: rgba(230, 30, 67, 0.72); }
+
+.dos-vf {
+  position: absolute; width: 10px; height: 10px;
+  border-color: var(--crimson); border-style: solid; border-width: 0;
+  opacity: 0.88; pointer-events: none; z-index: 2;
+}
+.dos-vf.tl { top: 3px; left: 3px; border-top-width: 1.5px; border-left-width: 1.5px; }
+.dos-vf.tr { top: 3px; right: 3px; border-top-width: 1.5px; border-right-width: 1.5px; }
+.dos-vf.bl { bottom: 3px; left: 3px; border-bottom-width: 1.5px; border-left-width: 1.5px; }
+.dos-vf.br { bottom: 3px; right: 3px; border-bottom-width: 1.5px; border-right-width: 1.5px; }
+
+.dos-art {
+  width: 100%; aspect-ratio: 16 / 9;
+  border-radius: 8px; overflow: hidden;
+  background-color: #101118;
+}
+.dos-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.dos-zoom-pill {
+  position: absolute; right: 12px; bottom: 12px; z-index: 3;
+  padding: 3px 8px; border-radius: 999px;
+  background-color: rgba(14, 15, 22, 0.86); backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-family: var(--font-mono); font-size: 8px; font-weight: 600; color: var(--ink);
+  pointer-events: none;
+}
+
+/* PC Left Telemetry Cards (Synced Dark Obsidian + Crimson Spine) */
+.dos-stats-pc {
+  display: grid; grid-template-columns: 1.15fr 1fr; gap: 8px;
+}
+.dos-stat {
+  padding: 8px 11px; border-radius: 10px;
+  background-color: rgba(18, 20, 28, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.dos-stat.accent {
+  border-left: 2.5px solid var(--crimson);
+  background-color: rgba(230, 30, 67, 0.09);
+  border-color: rgba(230, 30, 67, 0.32);
+  border-left-color: var(--crimson);
+}
+.dos-stat small {
+  display: block; font-family: var(--font-mono); font-size: 7.2px; letter-spacing: 0.14em;
   color: var(--ink-3); margin-bottom: 2px;
 }
-.ribbon-item strong { font-size: 12.5px; font-weight: 600; color: var(--ink); }
-.ribbon-div { width: 1px; height: 24px; background-color: var(--line-strong); }
-.ribbon-speed { display: inline-flex; align-items: center; gap: 6px; }
-.ribbon-speed i {
-  width: 6px; height: 6px; border-radius: 50%; background-color: var(--crimson);
-  box-shadow: 0 0 8px rgba(230, 30, 67, 0.8);
+.dos-stat strong {
+  display: block; font-size: 13px; font-weight: 700; color: var(--ink);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.dos-speed-val { display: inline-flex !important; align-items: center; gap: 6px; }
+.dos-speed-val i,
+.dos-speed-mob i {
+  width: 5.5px; height: 5.5px; border-radius: 50%; flex-shrink: 0;
+  background-color: var(--crimson); box-shadow: 0 0 8px var(--crimson);
+  display: inline-block;
 }
 
-.drawer-desc { font-size: 11.5px; line-height: 1.55; color: var(--ink-2); margin-bottom: 13px; }
+/* Right Info & Action Column (Over Subtle Chisa Backdrop) */
+.dos-info-col {
+  display: flex; flex-direction: column; min-width: 0; min-height: 0;
+}
+.dos-scroll {
+  flex: 1; overflow-y: auto;
+  padding: 18px 20px 14px;
+  display: flex; flex-direction: column; gap: 11px;
+}
 
-.dossier-pick[hidden], .dossier-note-wrap[hidden], .dossier-act[hidden] { display: none; }
-.dossier-pick { margin-bottom: 11px; }
+.dos-title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.dos-title-block { min-width: 0; flex: 1; }
+.dos-title-block h2 {
+  font-size: 20px; line-height: 1.18; font-weight: 700; color: var(--ink);
+}
+.dos-speed-mob, .dos-price-mob { display: none; }
+
+.dos-accent-rule {
+  display: block; width: 38px; height: 2px; border-radius: 99px;
+  background: linear-gradient(90deg, var(--crimson), rgba(230, 30, 67, 0.15));
+  margin-top: -3px;
+}
+
+.drawer-desc { font-size: 11.5px; line-height: 1.58; color: var(--ink-2); }
+
+.dossier-pick[hidden], .dossier-note-wrap[hidden], .dossier-act[hidden], .dos-free-specs[hidden] {
+  display: none;
+}
+
+.dossier-pick {
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
 .pick-head {
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
   margin-bottom: 7px;
 }
 .pick-head small {
-  font-family: var(--font-mono); font-size: 8.5px; letter-spacing: 0.12em; color: var(--ink-3);
+  font-family: var(--font-mono); font-size: 8px; letter-spacing: 0.14em; color: var(--ink-3);
 }
 .pick-head span {
-  font-family: var(--font-mono); font-size: 9px; color: var(--crimson); opacity: 0.9;
+  font-family: var(--font-mono); font-size: 8.5px; font-weight: 600; color: var(--crimson);
 }
-
 .drawer-tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .pick-chip {
   display: inline-flex; align-items: center; gap: 6px;
-  padding: 5px 10px; border-radius: 7px;
-  background-color: var(--bg); border: 1px solid var(--line-strong);
-  font-family: var(--font-mono); font-size: 10px; color: var(--ink-2);
+  padding: 5.5px 10px; border-radius: 7px;
+  background-color: rgba(14, 15, 22, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-family: var(--font-mono); font-size: 9.5px; color: var(--ink-2);
   transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
 }
 .pick-chip i {
   width: 5px; height: 5px; border-radius: 1px; transform: rotate(45deg);
-  background-color: rgba(255, 255, 255, 0.18);
+  background-color: rgba(255, 255, 255, 0.22);
   transition: background-color 0.2s ease;
 }
-.pick-chip:hover { color: var(--ink); border-color: rgba(230, 30, 67, 0.45); }
+.pick-chip:hover { color: var(--ink); border-color: rgba(230, 30, 67, 0.52); }
 .pick-chip.selected {
-  background-color: rgba(230, 30, 67, 0.16);
+  background-color: rgba(230, 30, 67, 0.2);
   border-color: var(--crimson); color: var(--ink);
 }
-.pick-chip.selected i { background-color: var(--crimson); box-shadow: 0 0 6px rgba(230, 30, 67, 0.9); }
+.pick-chip.selected i { background-color: var(--crimson); box-shadow: 0 0 6px var(--crimson); }
 
-.dossier-note-wrap { margin-bottom: 2px; }
+/* Note Input: Inline on PC, 1-Tap Collapsible on Mobile */
+.dos-note-toggle { display: none; }
+.dos-note-field { display: block; }
 .dossier-note {
-  width: 100%; height: 32px; padding: 0 11px; border-radius: 8px;
-  background-color: rgba(15, 16, 22, 0.85);
-  border: 1px solid var(--line);
+  width: 100%; height: 34px; padding: 0 11px; border-radius: 8px;
+  background-color: rgba(12, 13, 19, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.11);
   color: var(--ink); font-family: var(--font-sans); font-size: 11px;
   outline: none; transition: border-color 0.2s ease;
 }
 .dossier-note::placeholder { color: var(--ink-3); }
-.dossier-note:focus { border-color: rgba(230, 30, 67, 0.55); }
+.dossier-note:focus { border-color: rgba(230, 30, 67, 0.65); }
 
-.dossier-foot {
-  padding: 12px 16px; border-top: 1px solid var(--line);
+/* Free-Only Color-Synced Direct Access Badges */
+.dos-free-specs {
+  display: flex; flex-wrap: wrap; gap: 7px;
+  padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.dos-free-specs span {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 10px; border-radius: 7px;
+  background-color: rgba(14, 15, 22, 0.82);
+  border: 1px solid rgba(230, 30, 67, 0.28);
+  font-family: var(--font-mono); font-size: 8.5px; font-weight: 600; color: var(--ink-2);
+}
+.dos-free-specs i { font-style: normal; color: var(--crimson); }
+
+/* Bottom Anchored Action Dock */
+.dos-foot {
+  padding: 12px 18px 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  background-color: rgba(13, 14, 20, 0.78);
   display: flex; align-items: center; gap: 7px; flex-shrink: 0;
-  background-color: rgba(18, 20, 27, 0.72);
 }
 .dossier-wa {
-  flex: 1; height: 34px; padding: 0 14px; border-radius: 9px;
+  flex: 1; height: 36px; padding: 0 14px; border-radius: 9px;
   background-color: var(--crimson); color: #ffffff;
   display: inline-flex; align-items: center; justify-content: center; gap: 7px;
   font-size: 11.5px; font-weight: 600; white-space: nowrap;
-  transition: background-color 0.22s ease;
+  box-shadow: 0 10px 24px -10px rgba(230, 30, 67, 0.72);
+  transition: background-color 0.2s ease;
 }
 .dossier-wa:hover { background-color: var(--crimson-hover); }
 .dossier-wa svg { width: 13px; height: 13px; flex-shrink: 0; }
 .dossier-wa i { font-style: normal; font-size: 11px; }
 
 .dossier-act {
-  height: 34px; padding: 0 11px; border-radius: 9px;
-  background-color: var(--surface); border: 1px solid var(--line-strong);
-  color: var(--ink-2); font-size: 11px; font-weight: 600; white-space: nowrap;
-  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+  height: 36px; padding: 0 12px; border-radius: 9px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--ink-2); font-size: 10.5px; font-weight: 600; white-space: nowrap;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
 }
-.dossier-act:hover { border-color: var(--ink); color: var(--ink); }
+.dossier-act:hover { border-color: var(--crimson); color: var(--ink); }
 .dossier-act.in-cart {
-  background-color: rgba(230, 30, 67, 0.14);
+  background-color: rgba(230, 30, 67, 0.2);
   border-color: var(--crimson); color: var(--ink);
 }
 
-@media (max-width: 720px) {
-  .dossier {
-    width: calc(100vw - 20px);
-    max-height: 86vh;
-    border-radius: 14px;
-  }
-  .dossier-grid { grid-template-columns: 1fr; }
-  .dossier-stage {
-    min-height: 116px; height: 116px; padding: 9px 10px;
-    border-right: none; border-bottom: 1px solid var(--line);
-  }
-  .dossier-art img { object-position: center; }
-  .dossier-big-code { right: 12px; bottom: 8px; font-size: 42px; }
-  .dossier-pager { padding: 3px; gap: 6px; align-self: flex-start; }
-  .pager-btn { width: 22px; height: 22px; font-size: 11px; }
-  .pager-count { font-size: 9px; }
+/* Full-Resolution Product Screenshot Inspector Lightbox */
+.dos-img-lb {
+  position: fixed; inset: 0; z-index: 185;
+  background-color: rgba(8, 9, 14, 0.92); backdrop-filter: blur(14px);
+  display: grid; place-items: center; padding: 20px;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.24s ease;
+}
+.dos-img-lb.open { opacity: 1; pointer-events: auto; }
+.dos-img-lb img {
+  max-width: min(960px, 100%); max-height: 84vh;
+  border-radius: 12px; border: 1px solid rgba(230, 30, 67, 0.5);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.9);
+  object-fit: contain;
+}
+.dos-img-lb-close {
+  position: absolute; top: 18px; right: 18px;
+  width: 36px; height: 36px; border-radius: 50%;
+  background-color: rgba(21, 23, 31, 0.92);
+  border: 1px solid rgba(230, 30, 67, 0.65);
+  color: var(--ink); font-size: 20px; line-height: 1;
+  display: grid; place-items: center;
+}
 
-  .dossier-top { height: 36px; padding: 0 10px 0 12px; }
+/* ==========================================================================
+   MOBILE COMPACT CHISA ARCHIVE MODAL (<= 700px)
+   100% Unified Dark Anime Palette + True 16:9 Art + Intuitive Hierarchy
+   ========================================================================== */
+@media (max-width: 700px) {
+  .dossier {
+    width: min(352px, calc(100vw - 24px));
+    max-height: 86vh;
+    border-radius: 15px;
+    clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+  }
+
+  .dos-anime-bg img {
+    right: -10px; top: auto; bottom: 0;
+    width: 78%; height: 58%;
+    object-position: center 20%;
+    opacity: 0.36;
+  }
+  .dos-anime-vignette {
+    background:
+      linear-gradient(to top, rgba(16, 17, 24, 0.72) 0%, rgba(16, 17, 24, 0.42) 44%, rgba(16, 17, 24, 0.96) 66%),
+      linear-gradient(90deg, rgba(16, 17, 24, 0.88) 18%, rgba(16, 17, 24, 0.28) 100%);
+  }
+
+  .dos-head { height: 39px; padding: 0 10px 0 13px; }
+  .drawer-code { font-size: 8.5px; }
+  .drawer-badge { font-size: 7.5px; padding: 2px 6.5px; }
   .close-esc { display: none; }
-  .dossier-scroll { padding: 11px 12px 10px; }
-  .dossier-scroll h2 { font-size: 15.5px; margin-bottom: 8px; }
-  .dossier-ribbon { padding: 7px 10px; gap: 10px; margin-bottom: 9px; }
-  .ribbon-item strong { font-size: 11px; }
-  .drawer-desc { font-size: 10.5px; margin-bottom: 10px; }
-  .pick-chip { padding: 4px 8px; font-size: 9.5px; }
-  .dossier-note { height: 30px; font-size: 10.5px; }
-  .dossier-foot { padding: 9px 10px; gap: 5px; }
-  .dossier-wa { height: 32px; padding: 0 10px; font-size: 10.5px; }
-  .dossier-act { height: 32px; padding: 0 9px; font-size: 10px; }
+  .drawer-close { width: 26px; height: 26px; padding: 0; justify-content: center; border-radius: 7px; color: var(--ink); }
+
+  .dos-grid {
+    grid-template-columns: 1fr;
+    display: flex; flex-direction: column;
+    overflow-y: auto;
+  }
+  .dos-media-col {
+    padding: 10px 11px 4px;
+    border-right: none;
+    background-color: transparent;
+    gap: 0;
+  }
+  .dos-frame { padding: 4px; border-radius: 10px; }
+  .dos-art { border-radius: 7px; }
+  .dos-vf { width: 8px; height: 8px; }
+  .dos-zoom-pill { right: 8px; bottom: 8px; padding: 2.5px 7px; font-size: 7.5px; }
+
+  .dos-stats-pc { display: none; }
+
+  .dos-info-col { flex: 1; min-height: auto; }
+  .dos-scroll { overflow-y: visible; padding: 10px 12px 11px; gap: 9px; }
+
+  .dos-title-row { align-items: center; }
+  .dos-title-block h2 { font-size: 15.5px; margin-bottom: 3px; }
+  .dos-speed-mob {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-family: var(--font-mono); font-size: 8px; color: var(--ink-2);
+  }
+  .dos-price-mob {
+    display: block; flex-shrink: 0;
+    padding: 5px 10px; border-radius: 8px;
+    background-color: rgba(230, 30, 67, 0.14);
+    border: 1px solid rgba(230, 30, 67, 0.48);
+  }
+  .dos-price-mob strong {
+    display: block; font-size: 11.5px; font-weight: 700; color: var(--ink); white-space: nowrap;
+  }
+  .dos-accent-rule { display: none; }
+
+  .drawer-desc { font-size: 10.2px; line-height: 1.48; }
+
+  .dossier-pick { padding-top: 8px; }
+  .pick-head { margin-bottom: 5px; }
+  .pick-head small { font-size: 7.5px; }
+  .pick-head span { font-size: 8px; }
+  .drawer-tags { gap: 5px; }
+  .pick-chip { padding: 4.5px 8.5px; font-size: 8.8px; gap: 5px; }
+
+  /* 1-Tap Collapsible Note on Mobile */
+  .dos-note-toggle {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 3.5px 8.5px; border-radius: 7px;
+    background-color: rgba(14, 15, 22, 0.78);
+    border: 1px dashed rgba(255, 255, 255, 0.18);
+    font-family: var(--font-mono); font-size: 8px; color: var(--ink-2);
+  }
+  .dos-note-toggle i { font-style: normal; color: var(--crimson); transition: transform 0.25s ease; }
+  .dossier-note-wrap.note-open .dos-note-toggle i { transform: rotate(180deg); }
+  .dos-note-field {
+    max-height: 0; overflow: hidden; opacity: 0; margin-top: 0;
+    transition: max-height 0.28s ease, opacity 0.22s ease, margin-top 0.25s ease;
+  }
+  .dossier-note-wrap.note-open .dos-note-field {
+    max-height: 40px; opacity: 1; margin-top: 6px;
+  }
+  .dossier-note { height: 31px; font-size: 10px; }
+
+  .dos-free-specs { padding-top: 7px; gap: 6px; }
+  .dos-free-specs span { padding: 4px 8px; font-size: 8px; }
+
+  .dos-foot { padding: 10px 11px 11px; gap: 6px; }
+  .dossier-wa { height: 34px; padding: 0 11px; font-size: 10.5px; gap: 5.5px; }
+  .dossier-wa svg { width: 12px; height: 12px; }
+  .dossier-act { height: 34px; padding: 0 10px; font-size: 9.8px; }
 }
 

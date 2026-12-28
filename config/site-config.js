@@ -24,14 +24,14 @@ const SITE_CONFIG = {
     eyebrow: "REQUEST KHUSUS",
     title: "Need more?",
     desc: "Cari produk digital lain? Chat langsung via WhatsApp.",
-    desktopImage: "assets/origo/char-shh.jpg",
-    mobileImage: "assets/origo/needmore-mobile.jpg"
+    desktopImage: "assets/origo/bwum.gif",
+    mobileImage: "assets/origo/req.gif"
   },
 
   // 2 Artwork Chisa di panel "Sharp. Direct. Minimal." (klik 01 / 02)
   museArts: [
     {
-      img: "assets/origo/char-action.jpg",
+      img: "assets/origo/museeyes.gif",
       code: "紅糸 · VISUAL 01",
       sub: "CRIMSON THREAD",
       title: "Sharp. Direct. Minimal."

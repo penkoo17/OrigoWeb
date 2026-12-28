@@ -12,10 +12,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;1,600;1,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
   <!-- Modular Stylesheets -->
   <link rel="stylesheet" href="css/base.css?v=1">
-  <link rel="stylesheet" href="css/navbar.css?v=1">
-  <link rel="stylesheet" href="css/sections.css?v=1">
-  <link rel="stylesheet" href="css/modal.css?v=1">
-  <link rel="stylesheet" href="css/mobile.css?v=2">
+  <link rel="stylesheet" href="css/navbar.css?v=3">
+  <link rel="stylesheet" href="css/sections.css?v=16">
+  <link rel="stylesheet" href="css/modal.css?v=7">
+  <link rel="stylesheet" href="css/mobile.css?v=23">
 </head>
 <body>
   <!-- Cinematic ORIGO Loading Curtain (00% -> 100%) -->
@@ -242,19 +242,89 @@
       </div>
 
       <div class="compact-grid" id="productGrid"></div>
+
+      <!-- Dedicated Permanent "Need More?" Concierge Band (Never Moves When Catalog Grows!) -->
+      <div class="concierge" id="needMoreBand">
+        <span class="corner tl" aria-hidden="true"></span>
+        <span class="corner br" aria-hidden="true"></span>
+
+        <!-- Left Angled Chisa Visual Chamber (bwum.gif) -->
+        <div class="concierge-art">
+          <img src="assets/origo/bwum.gif" alt="ORIGO Request">
+          <div class="concierge-art-shade" aria-hidden="true"></div>
+          <span class="concierge-stamp">紅糸 // CUSTOM</span>
+        </div>
+
+        <!-- Center Interactive Request Chamber (PC) / Compact Copy (Mobile) -->
+        <div class="concierge-body">
+          <div class="concierge-head">
+            <small>REQUEST KHUSUS</small>
+            <h3>Need <span>more?</span></h3>
+            <p>Cari produk digital lain? Ketik langsung atau pilih cepat untuk kirim ke WhatsApp.</p>
+          </div>
+
+          <div class="concierge-builder">
+            <div class="concierge-chips" id="conciergeChips">
+              <button class="c-chip" type="button" data-topic="Panel / Tools"><i></i><span>Panel / Tools</span></button>
+              <button class="c-chip" type="button" data-topic="App Premium"><i></i><span>App Premium</span></button>
+              <button class="c-chip" type="button" data-topic="Optimasi PC"><i></i><span>Optimasi PC</span></button>
+              <button class="c-chip" type="button" data-topic="Request Custom"><i></i><span>Custom Lain</span></button>
+            </div>
+            <input class="concierge-input" id="conciergeInput" type="text" maxlength="90" placeholder="Atau tulis produk / tools yang sedang kamu cari...">
+          </div>
+        </div>
+
+        <!-- Right Direct WhatsApp Portal -->
+        <div class="concierge-cta-col">
+          <div class="concierge-meta">
+            <span class="ruby-gem ruby-nav" aria-hidden="true"></span>
+            <span>DIRECT CONCIERGE</span>
+          </div>
+          <a class="concierge-wa" id="conciergeWa" href="#" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.01c-.24.68-1.42 1.31-1.97 1.39-.51.07-1.15.1-1.85-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07s.77-2.18 1.04-2.48c.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.59.84 2.05.91 2.2.07.15.12.33.02.53-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.26 1.64 2.04 1.13 1 2.08 1.31 2.38 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.5.22.57.34.07.12.07.72-.17 1.4z"/></svg>
+            <span id="conciergeWaText">Chat WhatsApp</span>
+            <i aria-hidden="true">↗</i>
+          </a>
+        </div>
+      </div>
     </section>
 
-    <!-- CHAPTER 3: Interactive Chisa × ORIGO Editorial Bento (Zero Boring Lists!) -->
+    <!-- CHAPTER 3: PC Crimson Settlement Vault (QRIS Tower + Visual + E-Wallet + Alur) / Mobile Visual & Payment Tab -->
     <section class="archive reveal" id="arsip" aria-label="Arsip ORIGO">
-      <!-- Left: Interactive Dual-Artwork Chisa Frame with Blade-Wipe Toggle -->
+      <!-- PC-Only Left Tower: Custom Chisa QRIS Vault (Scannable + Zoom + Download) -->
+      <article class="qr-vault" id="qrVault">
+        <span class="corner tl" aria-hidden="true"></span>
+        <span class="corner br" aria-hidden="true"></span>
+
+        <div class="qr-vault-head">
+          <span class="qr-vault-pill"><span class="ruby-gem ruby-nav" aria-hidden="true"></span><span>QRIS · ALL PAYMENT</span></span>
+          <button class="qr-zoom-btn" id="qrZoomBtn" type="button">Perbesar ⤢</button>
+        </div>
+
+        <button class="qr-poster-btn" id="qrPosterBtn" type="button" aria-label="Perbesar QRIS ORIGO">
+          <img src="assets/payments/qris-origo.jpg" alt="QRIS ORIGO — Toko akuarsa, Sembako">
+        </button>
+
+        <div class="qr-vault-foot">
+          <div class="qr-vault-meta">
+            <small>SCAN DARI SEMUA BANK &amp; E-WALLET</small>
+            <strong>Toko akuarsa, Sembako</strong>
+          </div>
+          <a class="qr-dl-btn" href="assets/payments/qris-origo.jpg" download="ORIGO-QRIS.jpg">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19h16"/></svg>
+            <span>Download QR</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- Interactive Dual-Artwork Chisa Frame ("Sharp. Direct. Minimal.") -->
       <div class="muse-panel" id="musePanel">
         <span class="corner tl" aria-hidden="true"></span>
         <span class="corner br" aria-hidden="true"></span>
 
         <div class="muse-visual">
-          <img id="museImg" src="assets/origo/char-action.jpg" alt="Chisa ORIGO">
+          <img id="museImg" src="assets/origo/museeyes.gif" alt="Chisa ORIGO">
           <div class="muse-shade" aria-hidden="true"></div>
-          <canvas class="muse-thread-canvas" id="museThreadCanvas" aria-hidden="true"></canvas>
 
           <div class="muse-top">
             <span class="hud-pill" id="museCode"><i class="star">✦</i> 紅糸 · VISUAL 01</span>
@@ -273,23 +343,204 @@
 
       <!-- Right: 2 Permanent Luxury Panels (Order Flow + Payment Methods) -->
       <div class="manifesto" id="manifesto">
-        <!-- Mobile-Only Anti-Mainstream Editorial Payment Header -->
-        <div class="m-pay-hero" aria-hidden="true">
-          <img src="assets/origo/needmore-mobile.jpg" alt="">
-          <div class="m-pay-hero-shade"></div>
-          <span class="corner tl"></span>
-          <span class="corner br"></span>
-          <div class="m-pay-hero-copy">
-            <small>紅糸 · SETTLEMENT</small>
-            <h3>Payment <span>Origo</span></h3>
+        <!-- Mobile-Only Anti-Mainstream "Crimson Passbook" Wallet (payment.gif + Stacked Metallic Passes) -->
+        <div class="m-wallet" id="mWallet">
+          <!-- 1. Cinematic Animated payment.gif Stage -->
+          <div class="mp-stage">
+            <img class="mp-stage-bg" src="assets/origo/payment.gif" alt="ORIGO Payment">
+            <div class="mp-stage-shade" aria-hidden="true"></div>
+
+            <div class="mp-stage-top">
+              <span class="mp-tag"><i class="star">✦</i> 紅糸 · ORIGO PAY</span>
+              <button class="mp-flow-btn" id="mpFlowToggle" type="button" aria-expanded="false">
+                <span>Alur</span><i aria-hidden="true">▾</i>
+              </button>
+            </div>
+
+            <div class="mp-stage-bottom">
+              <small>03 CHANNELS · DIRECT SETTLEMENT</small>
+              <h3>Payment <span>Origo</span></h3>
+            </div>
           </div>
-          <div class="m-pay-hero-tag">
-            <span class="ruby-gem ruby-nav"></span>
-            <span>4 Metode</span>
+
+          <!-- Optional Collapsible Ultra-Minimal 3-Step Alur Drawer (Hidden by default to stay minimalist!) -->
+          <div class="mp-flow-drawer" id="mpFlowDrawer" aria-hidden="true">
+            <div class="mp-flow-inner">
+              <div class="mp-flow-row">
+                <div class="mp-fstep"><em>01</em><strong>Cek Stok WA</strong><span>Tanya ready dulu</span></div>
+                <div class="mp-fstep"><em>02</em><strong>Transfer</strong><span>QRIS / E-Wallet</span></div>
+                <div class="mp-fstep"><em>03</em><strong>Kirim Bukti</strong><span>Langsung diproses</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Permanently-Open Side-by-Side QRIS Collector Chamber (Left Large QR, Never Collapses) -->
+          <section class="mp-qr-vault" aria-label="QRIS ORIGO">
+            <div class="mp-qrv-head">
+              <div class="mp-qrv-left">
+                <span class="mp-pass-idx active">01</span>
+                <span class="mp-pass-ico ic-qris"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1"/><path d="M14 14h2.5v2.5H14zM18.5 14h2v2M14 19h3.5M19 18v2.5"/></svg></span>
+                <div class="mp-pass-title">
+                  <strong>QRIS</strong>
+                  <small>All Bank &amp; E-Wallet</small>
+                </div>
+              </div>
+              <span class="mp-qrv-pill">SCAN · INSTAN</span>
+            </div>
+
+            <div class="mp-qrv-split">
+              <!-- Left: Larger Uncropped 2:3 Chisa QRIS Frame with Viewfinder Corners -->
+              <div class="mp-qrv-frame">
+                <span class="mp-vf tl" aria-hidden="true"></span>
+                <span class="mp-vf tr" aria-hidden="true"></span>
+                <span class="mp-vf bl" aria-hidden="true"></span>
+                <span class="mp-vf br" aria-hidden="true"></span>
+
+                <button class="mp-qrv-poster" type="button" data-qr-open="true" aria-label="Perbesar Poster QRIS ORIGO">
+                  <img src="assets/payments/qris-origo.jpg" alt="QRIS ORIGO — Toko akuarsa, Sembako">
+                  <span class="mp-qrv-zoom" aria-hidden="true">⤢</span>
+                </button>
+              </div>
+
+              <!-- Right: Architectural Merchant Info + NMID Spec + Action Controls -->
+              <div class="mp-qrv-info">
+                <div class="mp-qrv-copy">
+                  <span class="mp-qrv-status"><i></i>MERCHANT RESMI</span>
+                  <strong class="mp-qrv-merchant">Toko akuarsa,<br>Sembako</strong>
+                  <div class="mp-qrv-nmid">
+                    <small>NMID</small>
+                    <code>ID1026675746030</code>
+                  </div>
+                  <p>Scan langsung dari app bank / e-wallet atau unduh poster ke galeri.</p>
+                </div>
+
+                <div class="mp-qrv-actions">
+                  <a class="mp-btn-crimson" href="assets/payments/qris-origo.jpg" download="ORIGO-QRIS.jpg">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19h16"/></svg>
+                    <span>Download QR</span>
+                  </a>
+                  <button class="mp-btn-ghost" type="button" data-qr-open="true">Perbesar ⤢</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Architectural Divider: Permanent QRIS -> Interactive Downward E-Wallet Deck -->
+          <div class="mp-deck-sep" aria-hidden="true">
+            <span></span>
+            <small>DIRECT E-WALLET · TAP KARTU ↓</small>
+            <span></span>
+          </div>
+
+          <!-- 3. Anti-Mainstream Stacked Stepped Metallic E-Wallet Deck (Unfolds Strictly Downward) -->
+          <div class="mp-deck" id="mpStack">
+            <!-- Pass 02: DANA (Stepped Top Card — Toggles Open Downward & Closed) -->
+            <section class="mp-card card-dana" data-pass="DANA">
+              <button class="mp-card-head" type="button" aria-expanded="false">
+                <span class="mp-card-spine" aria-hidden="true"></span>
+                <span class="mp-pass-idx">02</span>
+                <span class="mp-pass-ico"><img src="assets/payments/dana-icon.svg" alt="DANA"></span>
+                <span class="mp-pass-title">
+                  <strong>DANA</strong>
+                  <small>Direct E-Wallet</small>
+                </span>
+                <span class="mp-card-tag">FEB···NTI</span>
+                <span class="mp-card-latch" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg>
+                </span>
+              </button>
+
+              <div class="mp-card-drawer">
+                <div class="mp-card-inner">
+                  <div class="mp-plate plate-dana">
+                    <div class="mp-plate-top">
+                      <span class="mp-chip-svg" aria-hidden="true">
+                        <svg viewBox="0 0 28 20" fill="none" stroke="currentColor" stroke-width="1.15">
+                          <rect x="1" y="1" width="26" height="18" rx="3.5"/>
+                          <path d="M1 7.5h8.5M1 12.5h8.5M18.5 7.5H27M18.5 12.5H27M9.5 1v18M18.5 1v18"/>
+                        </svg>
+                      </span>
+                      <span class="mp-plate-serial"><i></i>DIRECT // DANA-02</span>
+                    </div>
+
+                    <div class="mp-plate-numbox">
+                      <button class="mp-num-tap" type="button" data-copy-num="0895194971188" data-copy-target="danaCopyBtn" aria-label="Salin nomor DANA">
+                        <small>NOMOR DANA · TAP SALIN</small>
+                        <code class="mp-ew-num">0895-1949-71188</code>
+                      </button>
+                      <button class="mp-copy-pill" id="danaCopyBtn" type="button" data-copy-num="0895194971188">Salin</button>
+                    </div>
+
+                    <div class="mp-plate-foot">
+                      <span class="pay-owner">a.n <b>FEB</b><span class="name-censor" title="Nama disensor untuk privasi"></span><b>NTI</b></span>
+                      <span class="mp-verify-badge">Cocokkan awalan &amp; akhiran</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Pass 03: GoPay (Physically Tucked Stepped Card Below DANA — Unfolds Strictly Downward) -->
+            <section class="mp-card card-gopay" data-pass="GoPay">
+              <button class="mp-card-head" type="button" aria-expanded="false">
+                <span class="mp-card-spine" aria-hidden="true"></span>
+                <span class="mp-pass-idx">03</span>
+                <span class="mp-pass-ico"><img src="assets/payments/gopay-icon.svg" alt="GoPay"></span>
+                <span class="mp-pass-title">
+                  <strong>GoPay</strong>
+                  <small>Direct E-Wallet</small>
+                </span>
+                <span class="mp-card-tag">Liantt</span>
+                <span class="mp-card-latch" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg>
+                </span>
+              </button>
+
+              <div class="mp-card-drawer">
+                <div class="mp-card-inner">
+                  <div class="mp-plate plate-gopay">
+                    <div class="mp-plate-top">
+                      <span class="mp-chip-svg" aria-hidden="true">
+                        <svg viewBox="0 0 28 20" fill="none" stroke="currentColor" stroke-width="1.15">
+                          <rect x="1" y="1" width="26" height="18" rx="3.5"/>
+                          <path d="M1 7.5h8.5M1 12.5h8.5M18.5 7.5H27M18.5 12.5H27M9.5 1v18M18.5 1v18"/>
+                        </svg>
+                      </span>
+                      <span class="mp-plate-serial"><i></i>DIRECT // GOPAY-03</span>
+                    </div>
+
+                    <div class="mp-plate-numbox">
+                      <button class="mp-num-tap" type="button" data-copy-num="089507283606" data-copy-target="gopayCopyBtn" aria-label="Salin nomor GoPay">
+                        <small>NOMOR GOPAY · TAP SALIN</small>
+                        <code class="mp-ew-num">0895-0728-3606</code>
+                      </button>
+                      <button class="mp-copy-pill" id="gopayCopyBtn" type="button" data-copy-num="089507283606">Salin</button>
+                    </div>
+
+                    <div class="mp-plate-foot">
+                      <span class="pay-owner">a.n <b>Liantt</b></span>
+                      <span class="mp-verify-badge">Instant Transfer</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- 3. Single Minimalist Live-Synced Confirmation Bar -->
+          <div class="m-pay-bar">
+            <a class="m-pay-wa wa-link" id="mPayWaBtn" href="#">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.01c-.24.68-1.42 1.31-1.97 1.39-.51.07-1.15.1-1.85-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07s.77-2.18 1.04-2.48c.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.59.84 2.05.91 2.2.07.15.12.33.02.53-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.26 1.64 2.04 1.13 1 2.08 1.31 2.38 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.5.22.57.34.07.12.07.72-.17 1.4z"/></svg>
+              <span id="mPayWaLabel">Konfirmasi QRIS via WA</span>
+              <i aria-hidden="true">↗</i>
+            </a>
+            <button class="m-pay-copy" id="mPayCopyBtn" type="button">
+              <span id="mPayCopyText">Salin WA</span>
+            </button>
           </div>
         </div>
 
-        <!-- Panel I: Permanently Open Crimson-Spine Order Flow -->
+        <!-- Panel I: Permanently Open Crimson-Spine Order Flow (PC) -->
         <article class="m-blade m-static active">
           <div class="m-head">
             <span class="m-roman" aria-hidden="true">I</span>
@@ -339,91 +590,73 @@
           </div>
         </article>
 
-        <!-- Panel II: Permanently Open Payment Methods (DANA, GoPay, QRIS, All Payment) -->
+        <!-- Panel II: Permanently Open Payment Methods (DANA, GoPay, QRIS — No ShopeePay) -->
         <article class="m-blade m-static active">
           <div class="m-head">
             <span class="m-roman" aria-hidden="true">II</span>
             <span class="m-meta">
-              <small>02 // PAYMENT</small>
+              <small>02 // DIRECT TRANSFER</small>
               <strong>Metode Pembayaran</strong>
             </span>
             <span class="m-indicator" aria-hidden="true"><span class="ruby-gem"></span></span>
           </div>
           <div class="m-content">
             <div class="pay-grid" id="payGrid">
-              <!-- DANA -->
+              <!-- DANA (Stylized Masked Name: FEB••••NTI) -->
               <div class="pay-tile" data-pay="DANA">
-                <span class="pay-icon">
-                  <img src="assets/payments/dana-icon.svg" alt="DANA">
-                </span>
-                <div class="pay-info">
-                  <strong>DANA</strong>
-                  <small>Transfer instan sesama DANA tanpa ribet.</small>
+                <div class="pay-tile-top">
+                  <span class="pay-icon">
+                    <img src="assets/payments/dana-icon.svg" alt="DANA">
+                  </span>
+                  <div class="pay-info">
+                    <strong>DANA</strong>
+                    <span class="pay-owner">a.n <b>FEB</b><span class="name-censor" title="Nama disensor untuk privasi"></span><b>NTI</b></span>
+                  </div>
+                  <button class="pay-copy-btn" type="button" data-copy-num="0895194971188">Salin</button>
+                </div>
+                <div class="pay-num-row">
+                  <code class="pay-num">0895-1949-71188</code>
+                  <span class="pay-verify-hint">Cocokkan awalan &amp; akhiran nama</span>
                 </div>
               </div>
 
               <!-- GoPay -->
               <div class="pay-tile" data-pay="GoPay">
-                <span class="pay-icon">
-                  <img src="assets/payments/gopay-icon.svg" alt="GoPay">
-                </span>
-                <div class="pay-info">
-                  <strong>GoPay</strong>
-                  <small>Bayar cepat langsung dari aplikasi GoPay.</small>
+                <div class="pay-tile-top">
+                  <span class="pay-icon">
+                    <img src="assets/payments/gopay-icon.svg" alt="GoPay">
+                  </span>
+                  <div class="pay-info">
+                    <strong>GoPay</strong>
+                    <span class="pay-owner">a.n <b>Liantt</b></span>
+                  </div>
+                  <button class="pay-copy-btn" type="button" data-copy-num="089507283606">Salin</button>
+                </div>
+                <div class="pay-num-row">
+                  <code class="pay-num">0895-0728-3606</code>
+                  <span class="pay-verify-hint">Transfer langsung via GoPay</span>
                 </div>
               </div>
 
-              <!-- QRIS -->
-              <div class="pay-tile" data-pay="QRIS">
-                <span class="pay-icon ic-qris" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1.2"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1.2"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1.2"/><path d="M14 14h2.5v2.5H14zM18.5 14h2v2M14 19h3.5M19 18v2.5"/></svg>
-                </span>
-                <div class="pay-info">
-                  <strong>QRIS</strong>
-                  <small>Scan satu kode dari semua bank &amp; e-wallet.</small>
-                </div>
-              </div>
-
-              <!-- ShopeePay -->
-              <div class="pay-tile" data-pay="ShopeePay">
-                <span class="pay-icon">
-                  <img src="assets/payments/shopeepay-icon.svg" alt="ShopeePay">
-                </span>
-                <div class="pay-info">
-                  <strong>ShopeePay</strong>
-                  <small>Pembayaran praktis langsung via ShopeePay.</small>
+              <!-- QRIS Tile (Mobile-Only Card with Lihat QR + Download QRIS; PC uses dedicated Left Vault Tower!) -->
+              <div class="pay-tile pay-tile-qris" data-pay="QRIS">
+                <div class="pay-tile-top">
+                  <span class="pay-icon ic-qris" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1.2"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1.2"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1.2"/><path d="M14 14h2.5v2.5H14zM18.5 14h2v2M14 19h3.5M19 18v2.5"/></svg>
+                  </span>
+                  <div class="pay-info">
+                    <strong>QRIS · All Payment</strong>
+                    <span class="pay-owner">Toko akuarsa, Sembako</span>
+                  </div>
+                  <div class="pay-qr-acts">
+                    <button class="pay-copy-btn" type="button" data-qr-open="true">Lihat</button>
+                    <a class="pay-copy-btn pay-dl-pill" href="assets/payments/qris-origo.jpg" download="ORIGO-QRIS.jpg">↓ QR</a>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
         </article>
-
-        <!-- Mobile-Only Interactive Confirmation & Assurance Strip -->
-        <div class="m-pay-extra">
-          <div class="m-pay-rules">
-            <div class="m-pay-rule">
-              <small>01 // CEK STOK</small>
-              <strong>Nominal Jelas Dulu</strong>
-              <p>Admin pastikan stok ready &amp; kirim tujuan bayar sebelum transfer.</p>
-            </div>
-            <div class="m-pay-rule">
-              <small>02 // KONFIRMASI</small>
-              <strong>Kirim Bukti di WA</strong>
-              <p>Cukup kirim screenshot transfer agar akses langsung diproses.</p>
-            </div>
-          </div>
-
-          <div class="m-pay-bar">
-            <a class="m-pay-wa wa-link" id="mPayWaBtn" href="#">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.01c-.24.68-1.42 1.31-1.97 1.39-.51.07-1.15.1-1.85-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07s.77-2.18 1.04-2.48c.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.59.84 2.05.91 2.2.07.15.12.33.02.53-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.26 1.64 2.04 1.13 1 2.08 1.31 2.38 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.5.22.57.34.07.12.07.72-.17 1.4z"/></svg>
-              <span id="mPayWaLabel">Konfirmasi Bayar via WA</span>
-              <i aria-hidden="true">↗</i>
-            </a>
-            <button class="m-pay-copy" id="mPayCopyBtn" type="button">
-              <span id="mPayCopyText">Salin WA</span>
-            </button>
-          </div>
-        </div>
       </div>
     </section>
   </main>
@@ -458,86 +691,152 @@
     </div>
   </div>
 
-  <!-- Anti-Mainstream Crimson Dossier Product Detail Modal -->
-  <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
-  <aside class="dossier" id="productDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
-    <span class="corner tl" aria-hidden="true"></span>
-    <span class="corner br" aria-hidden="true"></span>
+  <!-- Auto-Revealing Anime-Style Bottom Payment Portal (PC & Mobile — Appears at Bottom of Catalog) -->
+  <aside class="pay-nudge" id="payNudge" role="region" aria-label="Navigasi ke Tab Payment" aria-hidden="true">
+    <span class="pn-thread" aria-hidden="true"></span>
+    <span class="pn-corner tl" aria-hidden="true"></span>
+    <span class="pn-corner br" aria-hidden="true"></span>
 
-    <div class="dossier-grid">
-      <!-- Left Visual Artifact Stage -->
-      <div class="dossier-stage">
-        <div class="dossier-art">
-          <img id="drawerImg" src="" alt="">
-          <div class="dossier-art-shade" aria-hidden="true"></div>
-          <svg class="dossier-threads" viewBox="0 0 320 380" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M-10 310 Q 150 240 330 48" stroke="#E61E43" stroke-opacity="0.45" stroke-width="1" fill="none"/>
-            <path d="M-10 85 Q 170 160 330 330" stroke="#E61E43" stroke-opacity="0.22" stroke-width="0.8" fill="none"/>
-          </svg>
+    <div class="pn-inner">
+      <!-- Left: Live Animated Chisa payment.gif Portrait Chamber -->
+      <button class="pn-art" type="button" data-nudge-pay="QRIS" aria-label="Buka Tab Payment ORIGO">
+        <img src="assets/origo/payment.gif" alt="">
+        <span class="pn-art-shade" aria-hidden="true"></span>
+        <span class="pn-art-kanji" aria-hidden="true">紅糸</span>
+        <span class="pn-art-gem" aria-hidden="true"><span class="ruby-gem ruby-nav"></span></span>
+      </button>
+
+      <!-- Center: Minimalist Anime HUD Copy + Interactive Quick-Channel Jump Pills -->
+      <div class="pn-copy">
+        <div class="pn-eyebrow">
+          <i aria-hidden="true"></i>
+          <span>NEXT CHAPTER · 03</span>
         </div>
-
-        <div class="dossier-stage-top">
-          <span class="drawer-badge" id="drawerBadge">PAID</span>
-          <span class="dossier-kanji" aria-hidden="true">紅糸 · ORIGO</span>
-        </div>
-
-        <span class="dossier-big-code" id="drawerBigCode" aria-hidden="true">01</span>
-
-        <div class="dossier-pager" aria-label="Ganti produk">
-          <button class="pager-btn" id="drawerPrev" type="button" aria-label="Produk sebelumnya">←</button>
-          <span class="pager-count" id="drawerPagerCount">01 / 02</span>
-          <button class="pager-btn" id="drawerNext" type="button" aria-label="Produk berikutnya">→</button>
+        <div class="pn-title">Siap bayar? Cek Tab <em>Payment</em></div>
+        <div class="pn-pills">
+          <button class="pn-pill p-qris" type="button" data-nudge-pay="QRIS"><i></i>QRIS</button>
+          <button class="pn-pill p-dana" type="button" data-nudge-pay="DANA"><i></i>DANA</button>
+          <button class="pn-pill p-gopay" type="button" data-nudge-pay="GoPay"><i></i>GoPay</button>
         </div>
       </div>
 
-      <!-- Right Interactive Order Dossier -->
-      <div class="dossier-main">
-        <div class="dossier-top">
-          <div class="dossier-id">
-            <span class="ruby-gem ruby-nav" aria-hidden="true"></span>
-            <span class="drawer-code" id="drawerCode">01 // ORIGO</span>
+      <!-- Right: Direct Crimson Portal CTA + Subtle Dismiss -->
+      <div class="pn-actions">
+        <button class="pn-cta" type="button" data-nudge-pay="QRIS">
+          <span class="pn-cta-pc">Buka Payment</span>
+          <span class="pn-cta-mob">Buka</span>
+          <span class="arrow-swap" aria-hidden="true"><i>↗</i><i>↗</i></span>
+        </button>
+        <button class="pn-close" id="payNudgeClose" type="button" aria-label="Tutup pemberitahuan">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Visual Crimson Tether Pointing Toward Bottom Navbar Payment Tab -->
+    <span class="pn-tether" aria-hidden="true"></span>
+  </aside>
+
+  <!-- Chisa Crimson Archive Dossier — Single-Product Detail Modal (100% Color-Synced, PC & Mobile) -->
+  <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+  <aside class="dossier" id="productDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+    <!-- Subtle Chisa Anime Backdrop + Living Crimson Silk Threads (100% Unified Palette) -->
+    <div class="dos-anime-bg" aria-hidden="true">
+      <img src="assets/origo/char-shh.jpg" alt="">
+      <div class="dos-anime-vignette"></div>
+      <svg class="dos-silk-svg" viewBox="0 0 740 420" preserveAspectRatio="none">
+        <path class="dos-silk s1" d="M-20 350 Q 260 270 760 46" stroke="#E61E43" stroke-width="1.2" fill="none"/>
+        <path class="dos-silk s2" d="M-20 90 Q 380 185 760 375" stroke="#E61E43" stroke-opacity="0.34" stroke-width="0.9" fill="none"/>
+      </svg>
+    </div>
+    <span class="dos-laser" aria-hidden="true"></span>
+
+    <!-- Unified Slim Anime HUD Topbar (Single-Product Focus — No Switching Arrows) -->
+    <div class="dos-head">
+      <div class="dos-head-id">
+        <span class="ruby-gem ruby-nav" aria-hidden="true"></span>
+        <span class="drawer-code" id="drawerCode">紅糸 · 01</span>
+        <span class="drawer-badge" id="drawerBadge">PAID</span>
+      </div>
+      <button class="drawer-close" id="drawerClose" type="button" aria-label="Tutup">
+        <span class="close-esc" aria-hidden="true">ESC</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="dos-grid">
+      <!-- Left (PC) / Top (Mobile): True 16:9 Viewfinder Artwork + Price/Speed Telemetry -->
+      <div class="dos-media-col">
+        <button class="dos-frame" id="drawerStage" type="button" aria-label="Perbesar foto produk">
+          <span class="dos-vf tl" aria-hidden="true"></span>
+          <span class="dos-vf tr" aria-hidden="true"></span>
+          <span class="dos-vf bl" aria-hidden="true"></span>
+          <span class="dos-vf br" aria-hidden="true"></span>
+          <div class="dos-art">
+            <img id="drawerImg" src="" alt="">
           </div>
-          <button class="drawer-close" id="drawerClose" type="button" aria-label="Tutup">
-            <span class="close-esc" aria-hidden="true">ESC</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
-          </button>
+          <span class="dos-zoom-pill" aria-hidden="true">⤢ Preview</span>
+        </button>
+
+        <!-- PC Left Telemetry Pair (Balances Left & Right Column Height Cleanly!) -->
+        <div class="dos-stats-pc">
+          <div class="dos-stat accent">
+            <small id="drawerCat">ESTIMASI</small>
+            <strong id="drawerPrice">Mulai Rp 5.000</strong>
+          </div>
+          <div class="dos-stat">
+            <small>PROSES</small>
+            <strong class="dos-speed-val"><i aria-hidden="true"></i><span id="drawerSpeed">Instant</span></strong>
+          </div>
         </div>
+      </div>
 
-        <div class="dossier-scroll">
-          <span class="drawer-cat" id="drawerCat">PAID</span>
-          <h2 id="drawerTitle">Nama Produk</h2>
-
-          <!-- Sleek Inline Price & Delivery Ribbon -->
-          <div class="dossier-ribbon">
-            <div class="ribbon-item">
-              <small>ESTIMASI</small>
-              <strong id="drawerPrice">Mulai Rp 15.000</strong>
+      <!-- Right (PC) / Bottom (Mobile): Clear Editorial Specs + Interactive Controls -->
+      <div class="dos-info-col">
+        <div class="dos-scroll">
+          <div class="dos-title-row">
+            <div class="dos-title-block">
+              <h2 id="drawerTitle">Nama Produk</h2>
+              <span class="dos-speed-mob"><i aria-hidden="true"></i><span id="drawerSpeedMob">Instant</span></span>
             </div>
-            <span class="ribbon-div" aria-hidden="true"></span>
-            <div class="ribbon-item">
-              <small>PROSES</small>
-              <strong class="ribbon-speed"><i aria-hidden="true"></i><span id="drawerSpeed">Langsung Kirim</span></strong>
+            <!-- Color-Synced Crimson-Tinted Price Pill (Shown Inline on Mobile Only) -->
+            <div class="dos-price-mob">
+              <strong id="drawerPriceMob">Mulai Rp 5.000</strong>
             </div>
           </div>
 
+          <span class="dos-accent-rule" aria-hidden="true"></span>
           <p class="drawer-desc" id="drawerDesc"></p>
 
-          <!-- Interactive Selectable Chips (Aktif hanya jika hasVariants: true) -->
+          <!-- Interactive Selectable Variant Chips (Aktif hanya jika hasVariants: true) -->
           <div class="dossier-pick" id="dossierPick">
             <div class="pick-head">
-              <small>PILIH ITEM / VARIAN</small>
+              <small>PILIH VARIAN</small>
               <span id="pickStatus">Tap untuk pilih</span>
             </div>
             <div class="drawer-tags" id="drawerTags"></div>
           </div>
 
-          <!-- Compact 1-Line Optional Order Note (Hanya untuk produk Paid) -->
+          <!-- Paid-Only Optional Order Note (Inline on PC, 1-Tap Expand on Mobile) -->
           <div class="dossier-note-wrap" id="dossierNoteWrap">
-            <input class="dossier-note" id="drawerNote" type="text" maxlength="80" placeholder="Catatan singkat (opsional, misal: 1 bulan / private)...">
+            <button class="dos-note-toggle" id="noteToggleBtn" type="button" aria-expanded="false">
+              <span>+ Tambah catatan singkat</span>
+              <i aria-hidden="true">▾</i>
+            </button>
+            <div class="dos-note-field">
+              <input class="dossier-note" id="drawerNote" type="text" maxlength="80" placeholder="Catatan opsional (misal: 1 bulan / private)...">
+            </div>
+          </div>
+
+          <!-- Free-Only Color-Synced Direct Access Badges (Zero Empty Space!) -->
+          <div class="dos-free-specs" id="dosFreeSpecs" hidden>
+            <span><i>✦</i> Direct Link</span>
+            <span><i>✦</i> Gratis &amp; Instan</span>
           </div>
         </div>
 
-        <div class="dossier-foot">
+        <!-- Anchored Bottom Action Dock -->
+        <div class="dos-foot">
           <a class="dossier-wa" id="drawerWa" href="#">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.01c-.24.68-1.42 1.31-1.97 1.39-.51.07-1.15.1-1.85-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07s.77-2.18 1.04-2.48c.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.59.84 2.05.91 2.2.07.15.12.33.02.53-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.26 1.64 2.04 1.13 1 2.08 1.31 2.38 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.5.22.57.34.07.12.07.72-.17 1.4z"/></svg>
             <span>Order via WhatsApp</span>
@@ -554,11 +853,86 @@
     </div>
   </aside>
 
+  <!-- Full-Resolution Product Screenshot Inspector Lightbox -->
+  <div class="dos-img-lb" id="dosImgLightbox" role="dialog" aria-modal="true" aria-label="Preview foto produk" aria-hidden="true">
+    <button class="dos-img-lb-close" id="dosImgLbClose" type="button" aria-label="Tutup preview">×</button>
+    <img id="dosImgLbSrc" src="" alt="">
+  </div>
+
+  <!-- Mobile-Only Draggable Floating "Need More?" Orb (req.gif) + Minimalist Concierge Popup (bwum.gif) -->
+  <div class="m-orb-wrap" id="mReqOrbWrap">
+    <span class="m-orb-whisper" id="mOrbWhisper"><i class="star">✦</i> Need more?</span>
+    <button class="m-orb" id="mReqOrb" type="button" aria-label="Request Produk Custom" aria-expanded="false">
+      <i class="m-orb-ping" aria-hidden="true"></i>
+      <i class="m-orb-ring" aria-hidden="true"></i>
+      <span class="m-orb-core">
+        <img src="assets/origo/req.gif" alt="Need more?">
+      </span>
+      <span class="m-orb-gem" aria-hidden="true"><span class="ruby-gem"></span></span>
+      <span class="m-orb-sub" aria-hidden="true">REQUEST</span>
+    </button>
+  </div>
+
+  <div class="m-req-backdrop" id="mReqBackdrop" aria-hidden="true"></div>
+  <div class="m-req-popup" id="mReqPopup" role="dialog" aria-modal="true" aria-labelledby="mReqPopupTitle" aria-hidden="true">
+    <span class="corner tl" aria-hidden="true"></span>
+    <span class="corner br" aria-hidden="true"></span>
+
+    <div class="m-pop-hero">
+      <img src="assets/origo/bwum.gif" alt="" aria-hidden="true">
+      <div class="m-pop-shade" aria-hidden="true"></div>
+      <div class="m-pop-top">
+        <span class="m-pop-tag"><i class="star">✦</i> 紅糸 · REQUEST</span>
+        <button class="m-pop-close" id="mReqClose" type="button" aria-label="Tutup">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="m-pop-title">
+        <small>CUSTOM CONCIERGE</small>
+        <h3 id="mReqPopupTitle">Need <span>more?</span></h3>
+      </div>
+    </div>
+
+    <div class="m-pop-body">
+      <p>Cari produk digital lain? Pilih cepat atau ketik langsung untuk kirim ke WhatsApp.</p>
+      <div class="m-req-chips" id="mReqChips">
+        <button class="m-rchip" type="button" data-mtopic="Panel / Tools"><i></i>Panel / Tools</button>
+        <button class="m-rchip" type="button" data-mtopic="App Premium"><i></i>App Premium</button>
+        <button class="m-rchip" type="button" data-mtopic="Optimasi PC"><i></i>Optimasi PC</button>
+        <button class="m-rchip" type="button" data-mtopic="Custom Lain"><i></i>Custom</button>
+      </div>
+      <input class="m-req-input" id="mReqInput" type="text" maxlength="80" placeholder="Tulis produk / tools yang dicari (opsional)...">
+      <a class="m-req-wa" id="mReqWa" href="#" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.01c-.24.68-1.42 1.31-1.97 1.39-.51.07-1.15.1-1.85-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07s.77-2.18 1.04-2.48c.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.59.84 2.05.91 2.2.07.15.12.33.02.53-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.26 1.64 2.04 1.13 1 2.08 1.31 2.38 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.5.22.57.34.07.12.07.72-.17 1.4z"/></svg>
+        <span id="mReqWaText">Chat WhatsApp</span>
+        <i aria-hidden="true">↗</i>
+      </a>
+    </div>
+  </div>
+
+  <!-- QRIS High-Res Lightbox Modal (PC & Mobile) -->
+  <div class="qr-lightbox-bg" id="qrLightboxBg" aria-hidden="true"></div>
+  <div class="qr-lightbox" id="qrLightbox" role="dialog" aria-modal="true" aria-label="QRIS ORIGO" aria-hidden="true">
+    <div class="qr-lb-head">
+      <span><i class="star">✦</i> QRIS · TOKO AKUARSA, SEMBAKO</span>
+      <button class="qr-lb-close" id="qrLightboxClose" type="button" aria-label="Tutup">×</button>
+    </div>
+    <div class="qr-lb-media">
+      <img src="assets/payments/qris-origo.jpg" alt="QRIS ORIGO">
+    </div>
+    <div class="qr-lb-foot">
+      <a class="qr-dl-btn wide" href="assets/payments/qris-origo.jpg" download="ORIGO-QRIS.jpg">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19h16"/></svg>
+        <span>Download Poster QRIS</span>
+      </a>
+    </div>
+  </div>
+
   <!-- Modular Scripts (Config -> Animations -> Catalog -> Navbar) -->
-  <script src="config/site-config.js?v=1"></script>
+  <script src="config/site-config.js?v=6"></script>
   <script src="config/catalog.js?v=3"></script>
-  <script src="js/animations.js?v=1"></script>
-  <script src="js/catalog-ui.js?v=3"></script>
-  <script src="js/navbar.js?v=1"></script>
+  <script src="js/animations.js?v=3"></script>
+  <script src="js/catalog-ui.js?v=10"></script>
+  <script src="js/navbar.js?v=8"></script>
 </body>
 </html>

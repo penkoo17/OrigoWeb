@@ -188,64 +188,7 @@ document.querySelectorAll(".wa-link").forEach(a => {
   requestAnimationFrame(drawOrbit);
 })();
 
-// 4. Living Crimson Threads on "Sharp. Direct. Minimal." Card
-(() => {
-  const museCanvas = document.getElementById("museThreadCanvas");
-  if (!museCanvas || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-  const mctx = museCanvas.getContext("2d");
-  let mw = 0, mh = 0, mt = 0;
-
-  function resizeMuseCanvas() {
-    const r = museCanvas.getBoundingClientRect();
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    mw = r.width || 400;
-    mh = r.height || 300;
-    museCanvas.width = mw * dpr;
-    museCanvas.height = mh * dpr;
-    mctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-  resizeMuseCanvas();
-  window.addEventListener("resize", resizeMuseCanvas);
-
-  const museLines = [
-    { x0: -0.05, y0: 0.16, x1: 1.05, y1: 0.72, amp: 24, freq: 1.0, phase: 0, w: 1.5, a: 0.85 },
-    { x0: 1.05, y0: 0.08, x1: 0.04, y1: 1.05, amp: 28, freq: 0.85, phase: 1.6, w: 1.15, a: 0.65 },
-    { x0: -0.05, y0: 0.68, x1: 1.05, y1: 0.28, amp: 20, freq: 1.25, phase: 3.1, w: 0.95, a: 0.55 },
-    { x0: 0.18, y0: -0.05, x1: 0.88, y1: 1.05, amp: 22, freq: 0.95, phase: 4.5, w: 0.85, a: 0.45 }
-  ];
-
-  function drawMuseThreads() {
-    mt += 0.018;
-    mctx.clearRect(0, 0, mw, mh);
-
-    for (let i = 0; i < museLines.length; i++) {
-      const l = museLines[i];
-      const sx = l.x0 * mw, sy = l.y0 * mh;
-      const ex = l.x1 * mw, ey = l.y1 * mh;
-      const cx = (sx + ex) * 0.5 + Math.cos(mt * l.freq + l.phase) * l.amp;
-      const cy = (sy + ey) * 0.5 + Math.sin(mt * l.freq + l.phase) * l.amp;
-
-      mctx.beginPath();
-      mctx.moveTo(sx, sy);
-      mctx.quadraticCurveTo(cx, cy, ex, ey);
-      mctx.strokeStyle = `rgba(230, 30, 67, ${l.a})`;
-      mctx.lineWidth = l.w;
-      mctx.stroke();
-
-      const u = (mt * 0.22 + i * 0.27) % 1;
-      const inv = 1 - u;
-      mctx.beginPath();
-      mctx.arc(inv * inv * sx + 2 * inv * u * cx + u * u * ex, inv * inv * sy + 2 * inv * u * cy + u * u * ey, 2.2, 0, Math.PI * 2);
-      mctx.fillStyle = "rgba(255, 200, 212, 0.9)";
-      mctx.fill();
-    }
-    requestAnimationFrame(drawMuseThreads);
-  }
-  requestAnimationFrame(drawMuseThreads);
-})();
-
-// 5. Kinetic Hero Phrase Rotation
+// 4. Kinetic Hero Phrase Rotation
 (() => {
   const kineticWord = document.getElementById("kineticWord");
   const phrases = SITE_CONFIG.heroPhrases;
@@ -271,6 +214,19 @@ document.querySelectorAll(".wa-link").forEach(a => {
   const museSub = document.getElementById("museSub");
   const museTitle = document.getElementById("museTitle");
   let activeArt = 0;
+  const isMob = () => window.matchMedia("(max-width: 600px)").matches;
+  const resolveMuseImg = art => (isMob() && art.mobileImg ? art.mobileImg : art.img);
+
+  if (museImg && SITE_CONFIG.museArts[0]) {
+    museImg.src = resolveMuseImg(SITE_CONFIG.museArts[0]);
+  }
+  window.addEventListener("resize", () => {
+    const art = SITE_CONFIG.museArts[activeArt];
+    if (museImg && art) {
+      const target = resolveMuseImg(art);
+      if (!museImg.getAttribute("src")?.endsWith(target)) museImg.src = target;
+    }
+  });
 
   document.querySelectorAll(".muse-dot").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -283,7 +239,7 @@ document.querySelectorAll(".wa-link").forEach(a => {
       if (!art) return;
       museImg.classList.add("swapping");
       setTimeout(() => {
-        museImg.src = art.img;
+        museImg.src = resolveMuseImg(art);
         museCode.innerHTML = `<i class="star">✦</i> ${art.code}`;
         museSub.textContent = art.sub;
         museTitle.textContent = art.title;

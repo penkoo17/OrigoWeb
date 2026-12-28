@@ -3,8 +3,24 @@
    ========================================================================== */
 @media (max-width: 880px) {
   .compact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .chisa-card { grid-column: span 2; min-height: 170px; }
-  .archive { grid-template-columns: 1fr; }
+  .concierge { grid-template-columns: 180px 1fr; }
+  .concierge-cta-col { grid-column: span 2; border-left: none; border-top: 1px solid var(--line); flex-direction: row; align-items: center; justify-content: space-between; padding: 10px 14px; }
+  .archive { grid-template-columns: 1fr; grid-template-rows: auto; }
+  .qr-vault { display: none; }
+  .pay-tile.pay-tile-qris { display: flex; }
+  .manifesto { display: flex; flex-direction: column; gap: 10px; }
+  .muse-panel, .manifesto article.m-blade:first-of-type, .manifesto article.m-blade:last-of-type {
+    grid-column: auto; grid-row: auto;
+  }
+  .manifesto article.m-blade:first-of-type .spine-flow {
+    display: flex; flex-direction: column; gap: 10px; padding: 8px 0 0 22px;
+  }
+  .manifesto article.m-blade:first-of-type .spine-rail {
+    left: 7px; right: auto; top: 14px; bottom: 14px; width: 1px; height: auto;
+    background: linear-gradient(to bottom, rgba(230, 30, 67, 0.55), rgba(255, 255, 255, 0.08));
+  }
+  .manifesto article.m-blade:first-of-type .spine-step { padding: 4px 0; }
+  .manifesto article.m-blade:first-of-type .spine-node { left: -22px; top: 4px; }
   .deck-grid { grid-template-columns: 1fr 1fr; }
   .deck-actions { grid-column: span 2; }
   .loom-sep, .loom-chapter { display: none; }
@@ -139,29 +155,16 @@
   .mini-btn { height: 21px; padding: 0 7px; font-size: 8.5px; }
   .mini-btn svg { width: 9.5px; height: 9.5px; }
 
-  /* Mobile-Specific Need More Card (Wide Chisa Image + Crisp Thin Frame) */
-  .chisa-card {
-    grid-column: span 2;
-    min-height: 112px; padding: 10px 12px; border-radius: 10px;
-    border-color: rgba(255, 255, 255, 0.1);
-  }
-  .chisa-card img { object-position: center 28%; opacity: 0.78; }
-  .chisa-top { font-size: 7.5px; padding-bottom: 5px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
-  .chisa-bottom { padding-top: 6px; }
-  .chisa-bottom small { font-size: 7px; margin-bottom: 2px; }
-  .chisa-bottom h3 { font-size: 16.5px; margin-bottom: 2px; }
-  .chisa-bottom p { font-size: 9px; margin-bottom: 6px; }
-  .chisa-wa-cta { height: 22px; padding: 0 9px; font-size: 8.5px; }
-  .chisa-wa-cta svg { width: 10px; height: 10px; }
+  /* Mobile: Hide standalone PC Concierge (replaced by Floating Draggable Orb + Popup!) */
+  .concierge { display: none; }
 
-  /* Mobile Tab Separation:
-     - Home / Katalog tab ends cleanly at Sharp. Direct. Minimal. (.muse-panel)
-     - Payment tab (from navbar) exclusively shows compact Alur Order + Metode Pembayaran (.manifesto) */
+  /* Clean Minimalist Sculpted "Sharp. Direct. Minimal." (museeyes.gif) on Mobile */
   .archive {
+    display: grid;
     position: relative;
-    gap: 0; margin-bottom: 16px;
+    gap: 0; margin: 4px 0 18px;
     padding-top: 14px;
-    border-top: 1px solid rgba(255, 255, 255, 0.09);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
   }
   .archive::before {
     content: ""; position: absolute; top: -1px; left: 0;
@@ -169,130 +172,706 @@
   }
 
   .muse-panel, .muse-visual {
-    height: 270px; min-height: 270px; max-height: 270px;
-    border-radius: 12px;
+    height: 186px; min-height: 186px; max-height: 186px;
+    border-radius: 13px;
   }
   .muse-panel {
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(230, 30, 67, 0.34);
+    clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+    box-shadow: 0 16px 36px -14px rgba(0, 0, 0, 0.78);
   }
-  .muse-panel .corner.tl, .muse-panel .corner.br { display: block; }
-  .muse-visual img { object-position: center 10%; }
-  .muse-top { padding: 8px 10px; }
-  .muse-bottom {
-    padding: 8px 11px;
-    background: linear-gradient(to top, rgba(16, 17, 23, 0.88), rgba(16, 17, 23, 0));
-  }
-  .muse-bottom small { font-size: 7px; }
-  .muse-bottom h3 { font-size: 15px; }
+  .muse-panel .corner.tl, .muse-panel .corner.br { display: none; }
+  .muse-visual img { object-position: center 42%; }
+  .muse-top { top: 10px; left: 12px; right: 12px; }
+  .muse-bottom { bottom: 10px; left: 12px; right: 12px; }
+  .muse-bottom small { font-size: 7px; letter-spacing: 0.16em; margin-bottom: 2px; }
+  .muse-bottom h3 { font-size: 16.5px; }
   .muse-dot { width: 20px; height: 20px; font-size: 8px; }
+
+  /* ========================================================================
+     Mobile Anti-Mainstream Floating Draggable "Need More?" Orb + Popup
+     ======================================================================== */
+  .m-orb-wrap {
+    position: fixed;
+    right: 14px;
+    bottom: 84px;
+    width: 54px;
+    height: 54px;
+    z-index: 108;
+    display: block;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    transition: left 0.42s cubic-bezier(0.22, 1, 0.36, 1), top 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, transform 0.25s ease;
+  }
+  .m-orb-wrap.is-dragging { transition: none !important; }
+  body.mobile-pay-tab .m-orb-wrap,
+  body.drawer-open .m-orb-wrap {
+    opacity: 0; pointer-events: none; transform: scale(0.8);
+  }
+
+  .m-orb-whisper {
+    position: absolute;
+    right: calc(100% + 9px);
+    top: 50%;
+    transform: translateY(-50%);
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background-color: rgba(20, 22, 29, 0.95);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(230, 30, 67, 0.52);
+    box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.85), 0 0 16px -6px rgba(230, 30, 67, 0.32);
+    font-family: var(--font-mono);
+    font-size: 9px; font-weight: 600; letter-spacing: 0.08em;
+    color: var(--ink); white-space: nowrap;
+    pointer-events: none;
+    transition: opacity 0.38s ease, transform 0.38s var(--ease-out);
+  }
+  .m-orb-wrap.on-left .m-orb-whisper {
+    right: auto; left: calc(100% + 9px);
+  }
+  .m-orb-whisper.hide {
+    opacity: 0; transform: translate(8px, -50%) scale(0.92);
+  }
+  .m-orb-wrap.on-left .m-orb-whisper.hide {
+    transform: translate(-8px, -50%) scale(0.92);
+  }
+
+  .m-orb {
+    position: relative;
+    width: 54px; height: 54px;
+    border-radius: 50%;
+    display: grid; place-items: center;
+    background-color: #14161e;
+    box-shadow: 0 16px 34px -6px rgba(0, 0, 0, 0.92), 0 0 26px -4px rgba(230, 30, 67, 0.56);
+    animation: orbFloat 3.6s ease-in-out infinite;
+    cursor: grab;
+  }
+  .m-orb-wrap.is-dragging .m-orb { animation: none; cursor: grabbing; transform: scale(1.06); }
+  @keyframes orbFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+
+  /* Refined Crimson Radar Pulse (Subtle Noticeability, Zero Norak Blink!) */
+  .m-orb-ping {
+    position: absolute; inset: -3px; border-radius: 50%;
+    border: 1px solid rgba(230, 30, 67, 0.72);
+    pointer-events: none;
+    animation: orbPing 3.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  }
+  @keyframes orbPing {
+    0%   { transform: scale(1); opacity: 0.65; }
+    75%  { transform: scale(1.36); opacity: 0; }
+    100% { transform: scale(1.36); opacity: 0; }
+  }
+
+  .m-orb-ring {
+    position: absolute; inset: -3.5px; border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, 0.1);
+    border-top-color: var(--crimson);
+    border-right-color: rgba(230, 30, 67, 0.55);
+    animation: loomSpin 5.5s linear infinite;
+    pointer-events: none;
+  }
+
+  .m-orb-core {
+    width: 48px; height: 48px; border-radius: 50%;
+    overflow: hidden; border: 1.5px solid rgba(230, 30, 67, 0.62);
+    background-color: #101117; display: block;
+  }
+  .m-orb-core img {
+    width: 100%; height: 100%; object-fit: cover; object-position: center;
+    pointer-events: none;
+  }
+
+  .m-orb-gem {
+    position: absolute; right: -2px; top: -2px;
+    width: 16px; height: 16px; border-radius: 50%;
+    background-color: #14161e;
+    border: 1px solid rgba(230, 30, 67, 0.78);
+    box-shadow: 0 0 10px -1px rgba(230, 30, 67, 0.65);
+    display: grid; place-items: center;
+    pointer-events: none;
+  }
+  .m-orb-gem .ruby-gem { width: 6.5px; height: 6.5px; }
+
+  /* Permanent Crisp Micro-Badge Docked Cleanly Under Orb Rim */
+  .m-orb-sub {
+    position: absolute; left: 50%; bottom: -8px;
+    transform: translateX(-50%);
+    padding: 1.5px 6px; border-radius: 999px;
+    background-color: #14161e;
+    border: 1px solid rgba(230, 30, 67, 0.75);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.85);
+    font-family: var(--font-mono); font-size: 6.8px; font-weight: 700;
+    letter-spacing: 0.14em; line-height: 1.25; color: var(--ink);
+    white-space: nowrap; pointer-events: none;
+  }
+
+  /* Minimalist Obsidian Concierge Popup Opened From the Orb */
+  .m-req-backdrop {
+    display: block;
+    position: fixed; inset: 0; z-index: 155;
+    background-color: rgba(10, 11, 16, 0.72);
+    backdrop-filter: blur(8px);
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.28s var(--ease-out);
+  }
+  .m-req-backdrop.open { opacity: 1; pointer-events: auto; }
+
+  .m-req-popup {
+    display: block;
+    position: fixed; top: 50%; left: 50%; z-index: 160;
+    width: min(344px, calc(100vw - 26px));
+    border-radius: 16px;
+    background-color: rgba(22, 24, 32, 0.97);
+    border: 1px solid rgba(230, 30, 67, 0.36);
+    box-shadow: 0 30px 70px -16px rgba(0, 0, 0, 0.9), 0 0 28px -12px rgba(230, 30, 67, 0.28);
+    overflow: hidden;
+    opacity: 0; pointer-events: none;
+    transform: translate(-50%, -46%) scale(0.92);
+    transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+  }
+  .m-req-popup.open {
+    opacity: 1; pointer-events: auto;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  .m-pop-hero {
+    position: relative; height: 102px; padding: 10px 12px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    background-color: #101117; border-bottom: 1px solid var(--line);
+    overflow: hidden;
+  }
+  .m-pop-hero img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: center; opacity: 0.72;
+  }
+  .m-pop-shade {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(16, 17, 23, 0.94) 0%, rgba(16, 17, 23, 0.24) 55%, rgba(16, 17, 23, 0.52) 100%);
+  }
+  .m-pop-top, .m-pop-title { position: relative; z-index: 2; }
+  .m-pop-top { display: flex; align-items: center; justify-content: space-between; }
+  .m-pop-tag {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 2.5px 8px; border-radius: 5px;
+    background-color: rgba(21, 22, 27, 0.8);
+    border: 1px solid rgba(230, 30, 67, 0.4);
+    font-family: var(--font-mono); font-size: 8px; letter-spacing: 0.12em; color: var(--ink);
+  }
+  .m-pop-close {
+    width: 26px; height: 26px; border-radius: 7px;
+    background-color: rgba(21, 22, 27, 0.8);
+    border: 1px solid var(--line-strong);
+    color: var(--ink-2); display: grid; place-items: center;
+  }
+  .m-pop-close svg { width: 12px; height: 12px; }
+
+  .m-pop-title small {
+    display: block; font-family: var(--font-mono); font-size: 7.5px; letter-spacing: 0.14em;
+    color: var(--crimson); margin-bottom: 1px;
+  }
+  .m-pop-title h3 { font-size: 19px; line-height: 1.05; font-weight: 700; }
+  .m-pop-title h3 span {
+    font-family: var(--font-serif); font-style: italic; color: var(--crimson); font-size: 1.12em;
+  }
+
+  .m-pop-body {
+    padding: 12px 13px 13px;
+    display: flex; flex-direction: column; gap: 9px;
+  }
+  .m-pop-body p { font-size: 10px; line-height: 1.45; color: var(--ink-2); }
+
+  .m-req-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+  .m-rchip {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 4.5px 8.5px; border-radius: 6px;
+    background-color: var(--bg);
+    border: 1px solid var(--line-strong);
+    font-family: var(--font-mono); font-size: 9px; color: var(--ink-2);
+    transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+  }
+  .m-rchip i {
+    width: 4.5px; height: 4.5px; border-radius: 1px; transform: rotate(45deg);
+    background-color: rgba(255, 255, 255, 0.2);
+  }
+  .m-rchip.selected {
+    background-color: rgba(230, 30, 67, 0.18);
+    border-color: var(--crimson); color: var(--ink);
+  }
+  .m-rchip.selected i { background-color: var(--crimson); box-shadow: 0 0 6px rgba(230, 30, 67, 0.9); }
+
+  .m-req-input {
+    width: 100%; height: 32px; padding: 0 10px; border-radius: 8px;
+    background-color: rgba(14, 15, 21, 0.9);
+    border: 1px solid var(--line);
+    color: var(--ink); font-family: var(--font-body); font-size: 10.5px;
+    outline: none;
+  }
+  .m-req-input::placeholder { color: var(--ink-3); }
+  .m-req-input:focus { border-color: rgba(230, 30, 67, 0.58); }
+
+  .m-req-wa {
+    width: 100%; height: 34px; padding: 0 12px; border-radius: 9px;
+    background-color: var(--crimson); color: #ffffff;
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    font-size: 11px; font-weight: 600; white-space: nowrap;
+  }
+  .m-req-wa svg { width: 13px; height: 13px; color: #ffffff; }
+  .m-req-wa i { font-style: normal; font-size: 10.5px; }
 
   /* Hide Payment section while on Home/Katalog tab on Mobile */
   .manifesto { display: none; }
 
-  /* Active Mobile Payment Tab View (Triggered via Navbar "Payment") */
+  /* ========================================================================
+     Mobile Payment Tab -> "Crimson Passbook" (payment.gif + Metallic Stack)
+     ======================================================================== */
   body.mobile-pay-tab .hero,
   body.mobile-pay-tab .catalog,
   body.mobile-pay-tab .muse-panel {
     display: none;
   }
   body.mobile-pay-tab .archive {
-    padding-top: 14px;
+    padding-top: 12px;
     border-top: none;
-    margin-bottom: 18px;
+    margin: 0 0 14px;
   }
   body.mobile-pay-tab .archive::before { display: none; }
   body.mobile-pay-tab .manifesto {
-    display: flex;
-    width: 100%;
-    max-width: 100%;
-    margin-inline: auto;
-    gap: 10px;
-    padding-top: 0;
-    border-top: none;
-    animation: payTabIn 0.32s var(--ease-out);
+    display: flex; width: 100%; max-width: 100%; margin-inline: auto;
+    gap: 0; padding-top: 0; border-top: none;
+    animation: payTabIn 0.34s var(--ease-out);
+  }
+  body.mobile-pay-tab .manifesto .m-blade { display: none; }
+  body.mobile-pay-tab .m-wallet {
+    display: flex; flex-direction: column; gap: 11px; width: 100%;
   }
   @keyframes payTabIn {
     from { opacity: 0; transform: translateY(10px); }
     to { opacity: 1; transform: translateY(0); }
   }
 
-  /* Anti-Mainstream Mobile Payment Editorial Header */
-  body.mobile-pay-tab .m-pay-hero {
-    position: relative;
-    display: flex; align-items: flex-end; justify-content: space-between; gap: 10px;
-    height: 82px; padding: 11px 13px;
-    border-radius: 12px; overflow: hidden;
-    background-color: #101117;
-    border: 1px solid rgba(230, 30, 67, 0.36);
-    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
+  /* 1. Cinematic Full-Width payment.gif Stage (Sculpted Diagonal Chamfer) */
+  .mp-stage {
+    position: relative; height: 136px; padding: 10px 13px;
+    border-radius: 14px; overflow: hidden;
+    background-color: #0e0f15;
+    border: 1px solid rgba(230, 30, 67, 0.38);
+    clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 18px 40px -16px rgba(0, 0, 0, 0.85);
+    display: flex; flex-direction: column; justify-content: space-between;
   }
-  .m-pay-hero img {
+  .mp-stage-bg {
     position: absolute; inset: 0; width: 100%; height: 100%;
-    object-fit: cover; object-position: center 28%; opacity: 0.62;
+    object-fit: cover; object-position: center; opacity: 0.86;
   }
-  .m-pay-hero-shade {
+  .mp-stage-shade {
     position: absolute; inset: 0;
-    background: linear-gradient(95deg, rgba(16, 17, 23, 0.92) 0%, rgba(16, 17, 23, 0.42) 55%, rgba(16, 17, 23, 0.85) 100%);
+    background: linear-gradient(to top, rgba(13, 14, 20, 0.96) 0%, rgba(13, 14, 20, 0.42) 48%, rgba(13, 14, 20, 0.56) 100%);
+    pointer-events: none;
   }
-  .m-pay-hero-copy, .m-pay-hero-tag { position: relative; z-index: 2; }
-  .m-pay-hero-copy small {
-    display: block; font-family: var(--font-mono); font-size: 7.5px; letter-spacing: 0.14em;
-    color: var(--crimson); margin-bottom: 2px;
-  }
-  .m-pay-hero-copy h3 {
-    font-size: 18px; line-height: 1.05; font-weight: 700; color: var(--ink);
-  }
-  .m-pay-hero-copy h3 span {
-    font-family: var(--font-serif); font-style: italic; font-weight: 600; color: var(--crimson);
-  }
-  .m-pay-hero-tag {
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: 4px 8px; border-radius: 7px;
-    background-color: rgba(21, 22, 27, 0.82);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    font-family: var(--font-mono); font-size: 8.5px; letter-spacing: 0.08em; color: var(--ink);
-  }
+  .mp-stage-top, .mp-stage-bottom { position: relative; z-index: 2; }
+  .mp-stage-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 
-  /* Interactive Pickable Payment Tiles on Mobile */
-  body.mobile-pay-tab .pay-tile { cursor: pointer; transition: border-color 0.2s ease, background-color 0.2s ease; }
-  body.mobile-pay-tab .pay-tile.is-picked {
+  .mp-tag {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 3px 8px; border-radius: 999px;
+    background-color: rgba(18, 19, 25, 0.82); backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    font-family: var(--font-mono); font-size: 7.8px; letter-spacing: 0.12em; color: var(--ink);
+  }
+  .mp-flow-btn {
+    display: inline-flex; align-items: center; gap: 4px;
+    height: 24px; padding: 0 9px; border-radius: 999px;
+    background-color: rgba(18, 19, 25, 0.84); backdrop-filter: blur(8px);
+    border: 1px solid rgba(230, 30, 67, 0.48);
+    font-family: var(--font-mono); font-size: 8.5px; font-weight: 600; color: var(--ink);
+    transition: background-color 0.22s ease, border-color 0.22s ease;
+  }
+  .mp-flow-btn[aria-expanded="true"] {
+    background-color: rgba(230, 30, 67, 0.22);
     border-color: var(--crimson);
-    background-color: rgba(230, 30, 67, 0.14);
+  }
+  .mp-flow-btn i { font-style: normal; color: var(--crimson); transition: transform 0.28s var(--ease-out); }
+  .mp-flow-btn[aria-expanded="true"] i { transform: rotate(180deg); }
+
+  .mp-stage-bottom small {
+    display: block; font-family: var(--font-mono); font-size: 7.5px; letter-spacing: 0.14em;
+    color: rgba(242, 239, 234, 0.78); margin-bottom: 2px;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.95);
+  }
+  .mp-stage-bottom h3 {
+    font-size: 22px; line-height: 1.02; font-weight: 700; color: var(--ink);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+  }
+  .mp-stage-bottom h3 span {
+    font-family: var(--font-serif); font-style: italic; font-weight: 700; color: var(--crimson); font-size: 1.08em;
   }
 
-  /* Bottom Assurance Bento + Interactive Direct WA Confirmation Bar */
-  body.mobile-pay-tab .m-pay-extra {
-    display: flex; flex-direction: column; gap: 9px;
-    padding-top: 10px;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  /* Optional Collapsible Minimal Alur Drawer (Rock-solid flex-safe slide reveal) */
+  .mp-flow-drawer {
+    max-height: 0; overflow: hidden; opacity: 0;
+    margin-top: -11px;
+    transform: translateY(-4px);
+    pointer-events: none;
+    transition: max-height 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease, margin-top 0.32s cubic-bezier(0.22, 1, 0.36, 1), transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .m-pay-rules {
-    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px;
+  .mp-flow-drawer.open {
+    max-height: 120px; opacity: 1; margin-top: 0;
+    transform: translateY(0); pointer-events: auto;
   }
-  .m-pay-rule {
-    padding: 9px 10px; border-radius: 10px;
-    background-color: var(--surface);
+  .mp-flow-inner { width: 100%; }
+  .mp-flow-row {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    padding: 8px 4px; border-radius: 12px;
+    background-color: rgba(20, 22, 30, 0.96);
+    border: 1px solid rgba(230, 30, 67, 0.3);
+    box-shadow: 0 12px 24px -14px rgba(0, 0, 0, 0.85);
+  }
+  .mp-fstep { text-align: center; padding: 2px 5px; }
+  .mp-fstep + .mp-fstep { border-left: 1px solid rgba(255, 255, 255, 0.07); }
+  .mp-fstep em { display: block; font-style: normal; font-family: var(--font-mono); font-size: 8px; font-weight: 600; color: var(--crimson); }
+  .mp-fstep strong { display: block; font-size: 9.5px; color: var(--ink); margin: 2px 0 1px; }
+  .mp-fstep span { display: block; font-size: 8px; color: var(--ink-2); }
+
+  /* 2. Permanently-Open Large Collector QRIS Showcase (Never Collapses) */
+  .mp-qr-vault {
+    position: relative;
+    border-radius: 15px; overflow: hidden;
+    background-color: #191b23;
+    border: 1px solid rgba(230, 30, 67, 0.44);
+    box-shadow: 0 20px 42px -18px rgba(0, 0, 0, 0.9), 0 0 24px -12px rgba(230, 30, 67, 0.25);
+  }
+  .mp-qr-vault::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1.5px;
+    background: linear-gradient(90deg, var(--crimson), rgba(230, 30, 67, 0.14));
+    pointer-events: none;
+  }
+  .mp-qrv-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 10px 13px 9px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  .mp-qrv-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  .mp-pass-idx {
+    font-family: var(--font-serif); font-style: italic; font-size: 16px;
+    color: var(--ink-3); width: 18px; flex-shrink: 0;
+    transition: color 0.25s ease;
+  }
+  .mp-pass-idx.active { color: var(--crimson); }
+  .mp-pass-ico {
+    width: 24px; height: 24px; border-radius: 6.5px; overflow: hidden;
+    display: grid; place-items: center; flex-shrink: 0;
+  }
+  .mp-pass-ico img { width: 100%; height: 100%; object-fit: cover; }
+  .mp-pass-ico.ic-qris { background-color: #f4f1ee; color: #111217; }
+  .mp-pass-ico.ic-qris svg { width: 14px; height: 14px; }
+  .mp-pass-title { flex: 1; min-width: 0; }
+  .mp-pass-title strong { display: block; font-size: 12.5px; font-weight: 700; color: var(--ink); line-height: 1.1; }
+  .mp-pass-title small { display: block; font-family: var(--font-mono); font-size: 7.5px; color: var(--ink-2); margin-top: 2px; }
+
+  .mp-qrv-pill {
+    padding: 3px 7px; border-radius: 5px;
+    background-color: rgba(230, 30, 67, 0.12);
+    border: 1px solid rgba(230, 30, 67, 0.34);
+    font-family: var(--font-mono); font-size: 7px; letter-spacing: 0.09em; color: var(--ink);
+    white-space: nowrap; flex-shrink: 0;
+  }
+
+  /* Side-by-Side Split: Larger Uncropped Left QR Poster + Improvised Right Telemetry Panel */
+  .mp-qrv-split {
+    display: grid; grid-template-columns: 152px 1fr; gap: 11px; align-items: stretch;
+    padding: 11px 12px 12px;
+  }
+  .mp-qrv-frame {
+    position: relative;
+    padding: 5px;
+    border-radius: 11px;
+    background-color: #0e0f15;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .mp-vf {
+    position: absolute; width: 8px; height: 8px;
+    border-color: rgba(230, 30, 67, 0.72); border-style: solid; border-width: 0;
+    pointer-events: none; z-index: 2;
+  }
+  .mp-vf.tl { top: 3px; left: 3px; border-top-width: 1.5px; border-left-width: 1.5px; }
+  .mp-vf.tr { top: 3px; right: 3px; border-top-width: 1.5px; border-right-width: 1.5px; }
+  .mp-vf.bl { bottom: 3px; left: 3px; border-bottom-width: 1.5px; border-left-width: 1.5px; }
+  .mp-vf.br { bottom: 3px; right: 3px; border-bottom-width: 1.5px; border-right-width: 1.5px; }
+
+  .mp-qrv-poster {
+    position: relative; display: block;
+    width: 100%; aspect-ratio: 2 / 3;
+    border-radius: 8px; overflow: hidden;
+    background-color: #111218;
+    border: 1px solid rgba(230, 30, 67, 0.36);
+  }
+  .mp-qrv-poster img {
+    width: 100%; height: 100%; object-fit: contain; display: block;
+  }
+  .mp-qrv-zoom {
+    position: absolute; right: 5px; bottom: 5px;
+    width: 21px; height: 21px; border-radius: 6px;
+    background-color: rgba(14, 15, 21, 0.88); backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    font-size: 10px; color: var(--ink);
+    display: grid; place-items: center;
+  }
+
+  .mp-qrv-info {
+    display: flex; flex-direction: column; justify-content: space-between;
+    min-width: 0; gap: 10px;
+  }
+  .mp-qrv-copy { display: flex; flex-direction: column; gap: 5px; }
+  .mp-qrv-status {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-family: var(--font-mono); font-size: 7px; letter-spacing: 0.13em; color: var(--crimson);
+  }
+  .mp-qrv-status i {
+    width: 5px; height: 5px; border-radius: 50%;
+    background-color: var(--crimson); box-shadow: 0 0 7px var(--crimson);
+    display: inline-block;
+  }
+  .mp-qrv-merchant {
+    display: block; font-size: 13.5px; line-height: 1.22; font-weight: 700; color: var(--ink);
+  }
+  .mp-qrv-nmid {
+    padding: 5px 7px; border-radius: 7px;
+    background-color: rgba(11, 12, 18, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-left: 2px solid rgba(230, 30, 67, 0.65);
+  }
+  .mp-qrv-nmid small {
+    display: block; font-family: var(--font-mono); font-size: 6.5px; letter-spacing: 0.14em; color: var(--ink-3);
+  }
+  .mp-qrv-nmid code {
+    display: block; font-family: var(--font-mono); font-size: 8.5px; font-weight: 600;
+    letter-spacing: 0.03em; color: var(--ink-2); margin-top: 1px;
+  }
+  .mp-qrv-copy p {
+    font-size: 8.8px; line-height: 1.42; color: var(--ink-2);
+  }
+
+  .mp-qrv-actions {
+    display: flex; flex-direction: column; gap: 5.5px;
+  }
+  .mp-btn-crimson {
+    height: 32px; padding: 0 10px; border-radius: 8px;
+    background-color: var(--crimson); color: #ffffff;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    font-size: 10px; font-weight: 600;
+  }
+  .mp-btn-crimson svg { width: 11.5px; height: 11.5px; }
+  .mp-btn-ghost {
+    height: 29px; padding: 0 10px; border-radius: 8px;
+    background-color: rgba(14, 15, 21, 0.86); border: 1px solid var(--line-strong);
+    font-family: var(--font-mono); font-size: 9px; font-weight: 600; color: var(--ink);
+  }
+
+  /* Subtle Architectural Divider Above E-Wallet Deck */
+  .mp-deck-sep {
+    display: flex; align-items: center; gap: 8px;
+    padding: 2px 2px 0;
+  }
+  .mp-deck-sep span {
+    flex: 1; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(230, 30, 67, 0.34), transparent);
+  }
+  .mp-deck-sep small {
+    font-family: var(--font-mono); font-size: 7.4px; letter-spacing: 0.15em;
+    color: var(--ink-3); white-space: nowrap;
+  }
+
+  /* 3. Anti-Mainstream Stacked Stepped Metallic E-Wallet Deck (Unfolds Strictly Downward) */
+  .mp-deck {
+    display: block; /* Block container so every card's downward unfold is rock-solid */
+    position: relative;
+  }
+  .mp-card {
+    position: relative;
+    border-radius: 14px;
+    background-color: #191b23;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    overflow: hidden;
+    box-shadow: 0 14px 28px -16px rgba(0, 0, 0, 0.88);
+    transition: width 0.36s cubic-bezier(0.22, 1, 0.36, 1), margin-top 0.36s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.34s ease;
+  }
+  /* Signature Top Laser Rim + Chamfered Accent */
+  .mp-card::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1.5px;
+    opacity: 0.85; pointer-events: none; z-index: 2;
+  }
+  .card-dana::before { background: linear-gradient(90deg, #008CEB 0%, rgba(0, 140, 235, 0.12) 78%, transparent); }
+  .card-gopay::before { background: linear-gradient(90deg, #00AED6 0%, rgba(0, 174, 214, 0.12) 78%, transparent); }
+
+  /* Card 02 (DANA) sits forward on top of the stacked deck */
+  .card-dana { z-index: 2; width: 100%; }
+
+  /* Card 03 (GoPay) tucks physically underneath DANA in a stepped 3D card stack */
+  .card-gopay {
+    z-index: 1;
+    width: calc(100% - 12px);
+    margin: -11px auto 0;
+    padding-top: 6px;
+    background-color: #161820;
+    box-shadow: 0 -10px 22px -10px rgba(0, 0, 0, 0.96), 0 14px 28px -16px rgba(0, 0, 0, 0.88);
+  }
+  /* When DANA unfolds downward, GoPay cleanly glides downward below it (never upward!) */
+  .card-dana.open + .card-gopay {
+    margin-top: 9px;
+    padding-top: 0;
+    width: 100%;
+  }
+  /* When GoPay itself opens, it smoothly widens in place and unfolds downward */
+  .card-gopay.open {
+    z-index: 3;
+    width: 100%;
+    padding-top: 0;
+    margin-top: 9px;
+  }
+  .mp-card.open {
+    background-color: #1d202a;
+  }
+  .card-dana.open {
+    border-color: rgba(0, 140, 235, 0.46);
+    box-shadow: 0 20px 40px -16px rgba(0, 0, 0, 0.92), 0 0 24px -14px rgba(0, 140, 235, 0.34);
+  }
+  .card-gopay.open {
+    border-color: rgba(0, 174, 214, 0.46);
+    box-shadow: 0 20px 40px -16px rgba(0, 0, 0, 0.92), 0 0 24px -14px rgba(0, 174, 214, 0.34);
+  }
+
+  .mp-card-head {
+    position: relative;
+    width: 100%; height: 50px; padding: 0 13px 0 15px;
+    display: flex; align-items: center; gap: 9px;
+    text-align: left;
+  }
+  .mp-card-spine {
+    position: absolute; left: 0; top: 11px; bottom: 11px; width: 2.5px;
+    border-radius: 0 3px 3px 0; opacity: 0.72;
+    transition: top 0.3s ease, bottom 0.3s ease, opacity 0.3s ease;
+  }
+  .card-dana .mp-card-spine { background-color: #008CEB; }
+  .card-gopay .mp-card-spine { background-color: #00AED6; }
+  .mp-card.open .mp-card-spine { top: 0; bottom: 0; opacity: 1; }
+  .mp-card.open .mp-pass-idx { color: var(--crimson); }
+
+  .mp-card-tag {
+    padding: 3px 7px; border-radius: 5px;
+    background-color: rgba(13, 14, 20, 0.85);
     border: 1px solid rgba(255, 255, 255, 0.08);
+    font-family: var(--font-mono); font-size: 8px; letter-spacing: 0.06em; color: var(--ink-2);
+    transition: opacity 0.22s ease, transform 0.22s ease;
   }
-  .m-pay-rule small {
-    display: block; font-family: var(--font-mono); font-size: 7px; letter-spacing: 0.12em;
-    color: var(--crimson); margin-bottom: 3px;
+  .mp-card.open .mp-card-tag { opacity: 0; transform: translateX(6px); pointer-events: none; }
+
+  .mp-card-latch {
+    width: 24px; height: 24px; border-radius: 7px;
+    background-color: rgba(14, 15, 21, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    color: var(--ink-2);
+    display: grid; place-items: center; flex-shrink: 0;
+    transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease;
   }
-  .m-pay-rule strong {
-    display: block; font-size: 10.5px; font-weight: 600; color: var(--ink); margin-bottom: 2px;
-  }
-  .m-pay-rule p {
-    font-size: 8.5px; line-height: 1.38; color: var(--ink-2);
+  .mp-card-latch svg { width: 12px; height: 12px; }
+  .mp-card.open .mp-card-latch {
+    transform: rotate(180deg);
+    background-color: rgba(230, 30, 67, 0.16);
+    border-color: rgba(230, 30, 67, 0.56);
+    color: var(--crimson);
   }
 
-  .m-pay-bar {
-    display: flex; align-items: center; gap: 6px;
+  /* Strict Downward Slide-Out Drawer (Header stays anchored; body unfolds downward!) */
+  .mp-card-drawer {
+    display: grid; grid-template-rows: 0fr;
+    transition: grid-template-rows 0.38s cubic-bezier(0.22, 1, 0.36, 1);
   }
+  .mp-card.open .mp-card-drawer { grid-template-rows: 1fr; }
+  .mp-card-inner { overflow: hidden; min-height: 0; }
+
+  /* Machined Dark-Titanium Security Plate Inside Each Unfolded Card */
+  .mp-plate {
+    margin: 0 11px 11px;
+    padding: 11px 12px;
+    border-radius: 11px;
+    background-color: #12141c;
+    background-image: repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.017) 0 1px, transparent 1px 7px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+    display: flex; flex-direction: column; gap: 10px;
+    opacity: 0;
+    transform: translateY(-14px);
+    transform-origin: top center;
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+  }
+  .mp-card.open .mp-plate { opacity: 1; transform: translateY(0); }
+  .plate-dana { border-top-color: rgba(0, 140, 235, 0.34); }
+  .plate-gopay { border-top-color: rgba(0, 174, 214, 0.34); }
+
+  .mp-plate-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .mp-chip-svg {
+    width: 24px; height: 17px; color: rgba(242, 239, 234, 0.44);
+    display: inline-flex; align-items: center;
+  }
+  .mp-chip-svg svg { width: 100%; height: 100%; }
+  .mp-plate-serial {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 7.5px; letter-spacing: 0.14em; color: var(--ink-3);
+  }
+  .mp-plate-serial i { width: 5px; height: 5px; border-radius: 50%; display: inline-block; }
+  .plate-dana .mp-plate-serial i { background-color: #008CEB; box-shadow: 0 0 8px #008CEB; }
+  .plate-gopay .mp-plate-serial i { background-color: #00AED6; box-shadow: 0 0 8px #00AED6; }
+
+  .mp-plate-numbox {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 9px 10px; border-radius: 9px;
+    background-color: rgba(9, 10, 15, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+  }
+  .mp-num-tap { flex: 1; min-width: 0; text-align: left; }
+  .mp-num-tap small {
+    display: block; font-family: var(--font-mono); font-size: 6.8px; letter-spacing: 0.14em;
+    color: var(--ink-3); margin-bottom: 2px;
+  }
+  .mp-ew-num {
+    display: block; font-family: var(--font-mono); font-size: 15.5px; font-weight: 700;
+    letter-spacing: 0.06em; color: var(--ink);
+  }
+  .mp-copy-pill {
+    height: 29px; padding: 0 12px; border-radius: 7px;
+    background-color: rgba(230, 30, 67, 0.16);
+    border: 1px solid rgba(230, 30, 67, 0.58);
+    font-family: var(--font-mono); font-size: 9.5px; font-weight: 600; color: var(--ink);
+    flex-shrink: 0; transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  .mp-copy-pill.copied { background-color: var(--crimson); color: #ffffff; }
+
+  .mp-plate-foot {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding-top: 2px;
+  }
+  .mp-plate-foot .pay-owner { font-size: 11px; margin-top: 0; }
+  .mp-plate-foot .name-censor { width: 34px; height: 11px; }
+  .mp-verify-badge {
+    font-family: var(--font-mono); font-size: 7.5px; color: var(--ink-3);
+    text-align: right; white-space: nowrap;
+  }
+
+  /* 3. Single Minimalist Confirmation Bar */
+  .m-pay-bar { display: flex; align-items: center; gap: 6px; }
   .m-pay-wa {
     flex: 1; height: 36px; padding: 0 12px; border-radius: 10px;
     background-color: var(--crimson); color: #ffffff;
     display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-    font-size: 11px; font-weight: 600; white-space: nowrap;
+    font-size: 10.5px; font-weight: 600; white-space: nowrap;
   }
   .m-pay-wa svg { width: 13px; height: 13px; flex-shrink: 0; }
   .m-pay-wa i { font-style: normal; font-size: 10.5px; }
@@ -323,30 +902,38 @@
   .m-indicator { width: 20px; height: 20px; }
   .m-indicator .ruby-gem { width: 7px; height: 7px; }
 
-  .spine-flow { gap: 5px; padding-left: 17px; }
-  .spine-step { padding: 2px 0; }
-  .spine-step + .spine-step {
+  .manifesto article.m-blade:first-of-type .spine-flow { gap: 5px; padding: 4px 0 0 17px; }
+  .manifesto article.m-blade:first-of-type .spine-rail { left: 6px; top: 10px; bottom: 10px; }
+  .manifesto article.m-blade:first-of-type .spine-step { padding: 2px 0; }
+  .manifesto article.m-blade:first-of-type .spine-step + .spine-step {
     padding-top: 6px;
     border-top: 1px solid rgba(255, 255, 255, 0.05);
   }
-  .spine-node { left: -17px; width: 14px; height: 14px; }
+  .manifesto article.m-blade:first-of-type .spine-node { left: -17px; top: 3px; width: 14px; height: 14px; }
   .spine-head { gap: 4px; margin-bottom: 1px; }
   .spine-num { font-size: 7.5px; }
-  .spine-copy strong { font-size: 10px; }
-  .spine-copy p { font-size: 8.5px; line-height: 1.35; }
+  .manifesto article.m-blade:first-of-type .spine-copy strong { font-size: 10px; }
+  .manifesto article.m-blade:first-of-type .spine-copy p { font-size: 8.5px; line-height: 1.35; }
 
-  .pay-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+  .manifesto article.m-blade:last-of-type .pay-grid { grid-template-columns: 1fr; gap: 6px; padding-top: 2px; }
   .pay-tile {
-    padding: 6px 7px; gap: 6px; border-radius: 8px;
+    padding: 7px 9px; gap: 6px; border-radius: 9px;
     border-color: rgba(255, 255, 255, 0.07);
   }
-  .pay-icon { width: 22px; height: 22px; border-radius: 6px; }
-  .pay-icon.ic-qris svg { width: 13px; height: 13px; }
-  .pay-info strong { font-size: 9.5px; margin-bottom: 1px; }
-  .pay-info small { font-size: 7.5px; line-height: 1.24; }
+  .pay-tile-top { gap: 8px; }
+  .pay-icon { width: 24px; height: 24px; border-radius: 6px; }
+  .pay-icon.ic-qris svg { width: 14px; height: 14px; }
+  .pay-info strong { font-size: 10.5px; }
+  .pay-owner { font-size: 8.5px; }
+  .name-censor { width: 28px; height: 9.5px; }
+  .pay-copy-btn { height: 22px; padding: 0 8px; font-size: 8.5px; }
+  .pay-num-row { padding-top: 5px; }
+  .pay-num { font-size: 10.5px; }
+  .pay-verify-hint { font-size: 7.5px; }
 
   /* Mobile Footer with Thin Top Divider + Bottom Padding for Floating Pill Navbar */
-  .footer {
+  .footer,
+  body.pay-tab .footer {
     border-top: 1px solid rgba(255, 255, 255, 0.09);
     padding: 11px 0 76px;
   }
@@ -361,6 +948,54 @@
   }
   .cart-dock.show { transform: translate(-50%, 0); }
   .cart-text small { display: none; }
+
+  /* Mobile Compact iPhone Dynamic Island Style Payment Portal (Top Center, High-Contrast Ivory) */
+  .pay-nudge {
+    top: 12px;
+    bottom: auto;
+    width: min(322px, calc(100vw - 34px));
+    border-radius: 999px;
+    transform: translate(-50%, -18px) scaleX(0.48) scaleY(0.72);
+    transition:
+      transform 0.52s cubic-bezier(0.34, 1.32, 0.64, 1),
+      opacity 0.24s ease,
+      top 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .pay-nudge.show {
+    transform: translate(-50%, 0) scaleX(1) scaleY(1);
+  }
+  .pay-nudge.above-cart {
+    top: 64px;
+    bottom: auto;
+  }
+  .pn-inner {
+    grid-template-columns: 36px 1fr auto;
+    gap: 8px;
+    padding: 6px 7px 6px 7px;
+  }
+  .pn-art {
+    width: 36px;
+    height: 36px;
+    border-width: 1.5px;
+  }
+  .pn-art::before { inset: -3px; }
+  .pn-art-gem { width: 12px; height: 12px; right: -2px; bottom: -2px; }
+  .pn-art-gem .ruby-gem { width: 4.5px; height: 4.5px; }
+
+  .pn-eyebrow { display: none; }
+  .pn-copy { gap: 3px; }
+  .pn-title { font-size: 10.2px; letter-spacing: -0.015em; }
+
+  .pn-pills { gap: 3.5px; margin-top: 0; }
+  .pn-pill { height: 16px; padding: 0 5.5px; font-size: 7.2px; gap: 3px; }
+  .pn-pill i { width: 3.8px; height: 3.8px; }
+
+  .pn-actions { gap: 4px; }
+  .pn-cta { height: 28px; padding: 0 9.5px; font-size: 9.5px; gap: 3.5px; }
+  .pn-cta-pc { display: none; }
+  .pn-cta-mob { display: inline; }
+  .pn-close { width: 22px; height: 22px; }
+  .pn-close svg { width: 9px; height: 9px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

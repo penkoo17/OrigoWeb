@@ -19,6 +19,12 @@ const drawerTagsWrap = document.getElementById("drawerTags");
 const pickStatus = document.getElementById("pickStatus");
 const drawerCartBtn = document.getElementById("drawerCartBtn");
 const drawerCartText = document.getElementById("drawerCartText");
+const drawerStage = document.getElementById("drawerStage");
+const noteToggleBtn = document.getElementById("noteToggleBtn");
+const dosFreeSpecs = document.getElementById("dosFreeSpecs");
+const dosImgLightbox = document.getElementById("dosImgLightbox");
+const dosImgLbSrc = document.getElementById("dosImgLbSrc");
+const dosImgLbClose = document.getElementById("dosImgLbClose");
 
 let activeFilter = "all";
 let activeOrderMsg = "";
@@ -100,31 +106,6 @@ function renderCatalog() {
     `;
   });
 
-  if (activeFilter === "all") {
-    const nm = SITE_CONFIG.needMore;
-    cards.push(`
-      <a class="chisa-card" href="${waUrl(SITE_CONFIG.customRequestWaMsg)}" target="_blank" rel="noopener noreferrer">
-        <span class="corner tl" aria-hidden="true"></span>
-        <span class="corner br" aria-hidden="true"></span>
-        <picture>
-          <source media="(max-width: 600px)" srcset="${nm.mobileImage}">
-          <img src="${nm.desktopImage}" alt="Chisa ORIGO">
-        </picture>
-        <div class="chisa-shade" aria-hidden="true"></div>
-        <div class="chisa-top">
-          <span>紅糸 // CUSTOM</span>
-          <i class="star">✦</i>
-        </div>
-        <div class="chisa-bottom">
-          <small>${nm.eyebrow}</small>
-          <h3>${nm.title}</h3>
-          <p>${nm.desc}</p>
-          <span class="chisa-wa-cta">${WA_ICON_SVG}<span>Chat WhatsApp</span><i aria-hidden="true">↗</i></span>
-        </div>
-      </a>
-    `);
-  }
-
   productGrid.innerHTML = cards.join("");
 }
 
@@ -195,24 +176,38 @@ function openDrawer(id) {
   activeDrawerId = item.id;
   pickedTags.clear();
   if (drawerNoteInput) drawerNoteInput.value = "";
+  if (drawerNoteWrap) drawerNoteWrap.classList.remove("note-open");
+  noteToggleBtn?.setAttribute("aria-expanded", "false");
 
-  document.getElementById("drawerCode").textContent = `${item.code} // ORIGO`;
-  const bigCode = document.getElementById("drawerBigCode");
-  if (bigCode) bigCode.textContent = item.code;
-  const pagerCount = document.getElementById("drawerPagerCount");
-  if (pagerCount) pagerCount.textContent = `${String(idx + 1).padStart(2, "0")} / ${String(CATALOG.length).padStart(2, "0")}`;
+  const codeStr = item.code || String(idx + 1).padStart(2, "0");
+  document.getElementById("drawerCode").textContent = `紅糸 · ${codeStr}`;
 
   const img = document.getElementById("drawerImg");
-  img.src = item.image; img.alt = item.title;
-  document.getElementById("drawerBadge").textContent = item.badge;
-  document.getElementById("drawerCat").textContent = item.label.toUpperCase();
+  if (img) {
+    img.src = item.image;
+    img.alt = item.title;
+  }
+
+  const badgeEl = document.getElementById("drawerBadge");
+  if (badgeEl) {
+    badgeEl.textContent = item.badge;
+    badgeEl.classList.toggle("is-free", isFree);
+  }
+
+  const catEl = document.getElementById("drawerCat");
+  if (catEl) catEl.textContent = isFree ? "AKSES" : "ESTIMASI";
   document.getElementById("drawerTitle").textContent = item.title;
   document.getElementById("drawerDesc").textContent = item.desc;
   document.getElementById("drawerSpeed").textContent = item.speed;
   document.getElementById("drawerPrice").textContent = item.price;
+  const speedMob = document.getElementById("drawerSpeedMob");
+  if (speedMob) speedMob.textContent = item.speed;
+  const priceMob = document.getElementById("drawerPriceMob");
+  if (priceMob) priceMob.textContent = item.price;
 
   if (dossierPick) dossierPick.hidden = !showVar;
   if (drawerNoteWrap) drawerNoteWrap.hidden = isFree;
+  if (dosFreeSpecs) dosFreeSpecs.hidden = !isFree;
   if (drawerTagsWrap) {
     drawerTagsWrap.innerHTML = showVar
       ? item.tags.map(t => `<button class="pick-chip" type="button" data-pick="${t}"><i aria-hidden="true"></i><span>${t}</span></button>`).join("")
@@ -229,14 +224,14 @@ function openDrawer(id) {
   document.body.classList.add("drawer-open");
 }
 
-function stepDrawer(delta) {
-  if (activeDrawerId == null || CATALOG.length < 2) return;
-  const idx = CATALOG.findIndex(p => p.id === activeDrawerId);
-  const next = CATALOG[(idx + delta + CATALOG.length) % CATALOG.length];
-  openDrawer(next.id);
+function setImgLightbox(open) {
+  if (!dosImgLightbox) return;
+  dosImgLightbox.classList.toggle("open", open);
+  dosImgLightbox.setAttribute("aria-hidden", String(!open));
 }
 
 function closeDrawer() {
+  setImgLightbox(false);
   drawer.classList.remove("open");
   drawerBackdrop.classList.remove("open");
   drawer.setAttribute("aria-hidden", "true");
@@ -285,8 +280,27 @@ drawerTagsWrap?.addEventListener("click", e => {
 });
 
 drawerNoteInput?.addEventListener("input", syncDrawerOrder);
-document.getElementById("drawerPrev")?.addEventListener("click", () => stepDrawer(-1));
-document.getElementById("drawerNext")?.addEventListener("click", () => stepDrawer(1));
+
+noteToggleBtn?.addEventListener("click", () => {
+  if (!drawerNoteWrap) return;
+  const open = !drawerNoteWrap.classList.contains("note-open");
+  drawerNoteWrap.classList.toggle("note-open", open);
+  noteToggleBtn.setAttribute("aria-expanded", String(open));
+  if (open) setTimeout(() => drawerNoteInput?.focus(), 140);
+});
+
+// Click/Tap Product Art Inside Modal to Open Full-Resolution Inspector
+drawerStage?.addEventListener("click", () => {
+  const img = document.getElementById("drawerImg");
+  if (!img?.src || !dosImgLbSrc) return;
+  dosImgLbSrc.src = img.src;
+  dosImgLbSrc.alt = img.alt;
+  setImgLightbox(true);
+});
+dosImgLbClose?.addEventListener("click", () => setImgLightbox(false));
+dosImgLightbox?.addEventListener("click", e => {
+  if (e.target === dosImgLightbox) setImgLightbox(false);
+});
 
 drawerCartBtn?.addEventListener("click", () => {
   if (activeDrawerId == null) return;
@@ -305,13 +319,12 @@ document.getElementById("cartClear")?.addEventListener("click", () => {
 });
 
 document.getElementById("drawerClose")?.addEventListener("click", closeDrawer);
+document.getElementById("drawerCloseMob")?.addEventListener("click", closeDrawer);
 drawerBackdrop?.addEventListener("click", closeDrawer);
 document.addEventListener("keydown", e => {
-  if (!drawer.classList.contains("open")) return;
-  if (e.key === "Escape") closeDrawer();
-  else if (document.activeElement !== drawerNoteInput) {
-    if (e.key === "ArrowLeft") stepDrawer(-1);
-    else if (e.key === "ArrowRight") stepDrawer(1);
+  if (e.key === "Escape") {
+    if (dosImgLightbox?.classList.contains("open")) setImgLightbox(false);
+    else if (drawer.classList.contains("open")) closeDrawer();
   }
 });
 
@@ -329,3 +342,200 @@ window.addEventListener("resize", syncIndicator);
 renderCatalog();
 requestAnimationFrame(syncIndicator);
 window.addEventListener("load", syncIndicator);
+
+// Dedicated Interactive "Need More?" Concierge Band (PC & Mobile)
+(() => {
+  const chipsWrap = document.getElementById("conciergeChips");
+  const input = document.getElementById("conciergeInput");
+  const waBtn = document.getElementById("conciergeWa");
+  const waText = document.getElementById("conciergeWaText");
+  if (!waBtn) return;
+
+  const pickedTopics = new Set();
+
+  function syncConciergeWa() {
+    const note = input?.value.trim() || "";
+    const topics = Array.from(pickedTopics);
+    const parts = [];
+    if (topics.length) parts.push(`Kategori: ${topics.join(", ")}`);
+    if (note) parts.push(`Detail: ${note}`);
+
+    const msg = parts.length
+      ? `Halo ORIGO, saya ingin request produk digital:\n\n${parts.join("\n")}\n\nApakah tersedia?`
+      : SITE_CONFIG.customRequestWaMsg;
+
+    waBtn.href = waUrl(msg);
+    if (waText) {
+      waText.textContent = parts.length ? "Kirim Request WA" : "Chat WhatsApp";
+    }
+  }
+
+  chipsWrap?.addEventListener("click", e => {
+    const chip = e.target.closest("[data-topic]");
+    if (!chip) return;
+    const val = chip.dataset.topic;
+    if (pickedTopics.has(val)) pickedTopics.delete(val);
+    else pickedTopics.add(val);
+    chip.classList.toggle("selected", pickedTopics.has(val));
+    syncConciergeWa();
+  });
+
+  input?.addEventListener("input", syncConciergeWa);
+  input?.addEventListener("keydown", e => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      window.open(waBtn.href, "_blank", "noopener,noreferrer");
+    }
+  });
+
+  syncConciergeWa();
+})();
+
+// Mobile-Only Draggable Floating "Need More?" Orb + Minimalist Concierge Popup
+(() => {
+  const orbWrap = document.getElementById("mReqOrbWrap");
+  const orbBtn = document.getElementById("mReqOrb");
+  const whisper = document.getElementById("mOrbWhisper");
+  const popup = document.getElementById("mReqPopup");
+  const backdrop = document.getElementById("mReqBackdrop");
+  const closeBtn = document.getElementById("mReqClose");
+  const reqChips = document.getElementById("mReqChips");
+  const reqInput = document.getElementById("mReqInput");
+  const reqWa = document.getElementById("mReqWa");
+  const reqWaText = document.getElementById("mReqWaText");
+
+  if (!orbWrap || !orbBtn || !popup) return;
+
+  const isMob = () => window.matchMedia("(max-width: 600px)").matches;
+  const mTopics = new Set();
+
+  // Show "Need more?" whisper for 5.8s on load, then gently re-peek once when user reaches bottom of catalog
+  let orbInteracted = false;
+  let scrollPeeked = false;
+  let whisperTimer = setTimeout(() => whisper?.classList.add("hide"), 5800);
+
+  window.addEventListener("scroll", () => {
+    if (!isMob() || orbInteracted || scrollPeeked || document.body.classList.contains("mobile-pay-tab")) return;
+    if (window.scrollY > 240) {
+      scrollPeeked = true;
+      whisper?.classList.remove("hide");
+      clearTimeout(whisperTimer);
+      whisperTimer = setTimeout(() => whisper?.classList.add("hide"), 3400);
+    }
+  }, { passive: true });
+
+  function syncMobReqWa() {
+    if (!reqWa) return;
+    const note = reqInput?.value.trim() || "";
+    const list = Array.from(mTopics);
+    const parts = [];
+    if (list.length) parts.push(`Kategori: ${list.join(", ")}`);
+    if (note) parts.push(`Detail: ${note}`);
+    const msg = parts.length
+      ? `Halo ORIGO, saya ingin request produk digital:\n\n${parts.join("\n")}\n\nApakah tersedia?`
+      : SITE_CONFIG.customRequestWaMsg;
+    reqWa.href = waUrl(msg);
+    if (reqWaText) reqWaText.textContent = parts.length ? "Kirim Request WA" : "Chat WhatsApp";
+  }
+
+  reqChips?.addEventListener("click", e => {
+    const btn = e.target.closest("[data-mtopic]");
+    if (!btn) return;
+    const val = btn.dataset.mtopic;
+    if (mTopics.has(val)) mTopics.delete(val);
+    else mTopics.add(val);
+    btn.classList.toggle("selected", mTopics.has(val));
+    syncMobReqWa();
+  });
+  reqInput?.addEventListener("input", syncMobReqWa);
+  syncMobReqWa();
+
+  function setPopupOpen(open) {
+    popup.classList.toggle("open", open);
+    backdrop?.classList.toggle("open", open);
+    popup.setAttribute("aria-hidden", String(!open));
+    backdrop?.setAttribute("aria-hidden", String(!open));
+    orbBtn.setAttribute("aria-expanded", String(open));
+    if (open) {
+      orbInteracted = true;
+      clearTimeout(whisperTimer);
+      whisper?.classList.add("hide");
+    }
+  }
+
+  closeBtn?.addEventListener("click", () => setPopupOpen(false));
+  backdrop?.addEventListener("click", () => setPopupOpen(false));
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && popup.classList.contains("open")) setPopupOpen(false);
+  });
+
+  // Free Draggable Orb With Magnetic Left/Right Screen Edge Snap!
+  let dragging = false, moved = false;
+  let startX = 0, startY = 0, origLeft = 0, origTop = 0;
+
+  orbBtn.addEventListener("pointerdown", e => {
+    if (!isMob()) return;
+    const rect = orbBtn.getBoundingClientRect();
+    dragging = true;
+    moved = false;
+    startX = e.clientX;
+    startY = e.clientY;
+    origLeft = rect.left;
+    origTop = rect.top;
+
+    orbInteracted = true;
+    clearTimeout(whisperTimer);
+    whisper?.classList.add("hide");
+    orbWrap.classList.add("is-dragging");
+    orbWrap.style.right = "auto";
+    orbWrap.style.bottom = "auto";
+    orbWrap.style.left = `${origLeft}px`;
+    orbWrap.style.top = `${origTop}px`;
+    orbBtn.setPointerCapture?.(e.pointerId);
+  });
+
+  orbBtn.addEventListener("pointermove", e => {
+    if (!dragging) return;
+    const dx = e.clientX - startX;
+    const dy = e.clientY - startY;
+    if (Math.abs(dx) > 5 || Math.abs(dy) > 5) moved = true;
+    if (!moved) return;
+
+    const pad = 10;
+    const maxL = window.innerWidth - 54 - pad;
+    const maxT = window.innerHeight - 54 - 80;
+    const nextL = Math.max(pad, Math.min(maxL, origLeft + dx));
+    const nextT = Math.max(16, Math.min(maxT, origTop + dy));
+    orbWrap.style.left = `${nextL}px`;
+    orbWrap.style.top = `${nextT}px`;
+  });
+
+  function finishOrbDrag(e) {
+    if (!dragging) return;
+    dragging = false;
+    orbWrap.classList.remove("is-dragging");
+    orbBtn.releasePointerCapture?.(e.pointerId);
+
+    if (!moved) {
+      // Genuine tap -> open minimalist Concierge Popup!
+      const rect = orbBtn.getBoundingClientRect();
+      const snapRight = rect.left + rect.width * 0.5 >= window.innerWidth * 0.5;
+      orbWrap.classList.toggle("on-left", !snapRight);
+      setPopupOpen(!popup.classList.contains("open"));
+      return;
+    }
+
+    // Snap smoothly to nearest left or right screen edge
+    const rect = orbBtn.getBoundingClientRect();
+    const snapLeft = rect.left + rect.width * 0.5 < window.innerWidth * 0.5;
+    const edgePad = 14;
+    const targetL = snapLeft ? edgePad : window.innerWidth - 54 - edgePad;
+    const clampedT = Math.max(18, Math.min(window.innerHeight - 134, rect.top));
+    orbWrap.classList.toggle("on-left", snapLeft);
+    orbWrap.style.left = `${targetL}px`;
+    orbWrap.style.top = `${clampedT}px`;
+  }
+
+  orbBtn.addEventListener("pointerup", finishOrbDrag);
+  orbBtn.addEventListener("pointercancel", finishOrbDrag);
+})();
