@@ -55,7 +55,7 @@ const CATALOG = [
     price: "Gratis",
     hasVariants: false,
     tags: [],
-    downloadUrl: "https://www.mediafire.com/file/klywdacimk6f0/GRAFIK_MINECRAFT_FREE_By_SVHyper-X.rar/file",
+    downloadUrl: "https://www.mediafire.com/file/habonoum0awgxjf/GRAFIK_MC_DESEMBER_BY_%2540frbyannqt.zip/file",
     image: "assets/products/mc.png",
     desc: "Beberapa Tools optimizer untuk optimisasi pc kamu! (gunakan christitus tools terlebih dahulu)"
   }
