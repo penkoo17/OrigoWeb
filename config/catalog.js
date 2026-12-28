@@ -43,4 +43,20 @@ const CATALOG = [
     image: "assets/products/optimizer.png",
     desc: "Beberapa Tools optimizer untuk optimisasi pc kamu! (gunakan christitus tools terlebih dahulu)"
   }
+
+  ,{
+    id: 3,
+    code: "03",
+    title: "Grafik minecraft all gpu",
+    category: "free",
+    label: "Free",
+    badge: "FREE",
+    speed: "Langsung Download",
+    price: "Gratis",
+    hasVariants: false,
+    tags: [],
+    downloadUrl: "https://www.mediafire.com/file/klywdacimmkn6f0/GRAFIK_MINECRAFT_FREE_By_SVHyper-X.rar/file",
+    image: "assets/products/mc.png",
+    desc: "Beberapa Tools optimizer untuk optimisasi pc kamu! (gunakan christitus tools terlebih dahulu)"
+  }
 ];
