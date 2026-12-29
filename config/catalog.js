@@ -21,7 +21,7 @@ const CATALOG = [
     label: "Paid",
     badge: "PAID",
     speed: "Instant",
-    price: "Mulai Rp 5.000",
+    price: "TIDAK DIJUAL LAGI",
     hasVariants: true,
     tags: ["Windows10", "Lifetime", "Windows11", "7days Trial"],
     image: "assets/products/OrigoPanelhd.png",
