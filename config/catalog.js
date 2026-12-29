@@ -16,53 +16,6 @@ const CATALOG = [
   {
     id: 1,
     code: "01",
-    title: "Origo Remote Panel",
-    category: "paid",
-    label: "Paid",
-    badge: "PAID",
-    speed: "Instant",
-    price: "TIDAK DIJUAL LAGI",
-    hasVariants: true,
-    tags: ["Windows10", "Lifetime", "Windows11", "7days Trial"],
-    image: "assets/products/OrigoPanelhd.png",
-    desc: "Panel remote dengan fitur untuk keperluan aim Freefire mu."
-  }
-
-  ,{
-    id: 2,
-    code: "02",
-    title: "Optimizer tools",
-    category: "free",
-    label: "Free",
-    badge: "FREE",
-    speed: "Langsung Download",
-    price: "Gratis",
-    hasVariants: false,
-    tags: [],
-    downloadUrl: "https://www.mediafire.com/file/q9dstmfrq0wxdub/Free_Optimizer.7z/file",
-    image: "assets/products/optimizer.png",
-    desc: "Beberapa Tools optimizer untuk optimisasi pc kamu! (gunakan christitus tools terlebih dahulu)"
-  }
-
-  ,{
-    id: 3,
-    code: "03",
-    title: "Grafik minecraft all gpu",
-    category: "free",
-    label: "Free",
-    badge: "FREE",
-    speed: "Langsung Download",
-    price: "Gratis",
-    hasVariants: false,
-    tags: [],
-    downloadUrl: "https://www.mediafire.com/file/habonoum0awgxjf/GRAFIK_MC_DESEMBER_BY_%2540frbyannqt.zip/file",
-    image: "assets/products/mc.png",
-    desc: "Beberapa Tools optimizer untuk optimisasi pc kamu! (gunakan christitus tools terlebih dahulu)"
-  }
-
-  ,{
-    id: 4,
-    code: "04",
     title: "Origo Stream Panel",
     category: "paid",
     label: "Paid",
@@ -73,27 +26,11 @@ const CATALOG = [
     tags: ["LifeTimme", "7days", "14days", "30days"],
     image: "assets/origo/streamm.png",
     desc: "Stream panel External dengan tecnology hiding procces untuk kebutuhan aim freefire mu!"
-  }
+  },
 
-  ,{
-    id: 5,
-    code: "05",
-    title: "ZytronCRack By BangTohirr",
-    category: "free",
-    label: "Free",
-    badge: "FREE",
-    speed: "Langsung Download",
-    price: "Gratis",
-    hasVariants: false,
-    tags: [],
-    downloadUrl: "https://sub2unlock.com/0vl6SN",
-    image: "assets/origo/crack.png",
-    desc: "Mod Freefire Android dengan banyak menu, yang di crack oleh bang tohirr"
-  }
-
-  ,{
-    id: 6,
-    code: "06",
+  {
+    id: 2,
+    code: "02",
     title: "Xmod Mlbb crackk",
     category: "free",
     label: "Free",
@@ -105,5 +42,68 @@ const CATALOG = [
     downloadUrl: "https://sub2unlock.com/Gp0Mqo",
     image: "assets/origo/xmod.png",
     desc: "Mod menu ml dengan banyak menu di dalamnya, termasuk fitur unclock skinn dan auto aim. versi crack yaa"
+  },
+
+  {
+    id: 3,
+    code: "03",
+    title: "ZytronCRack By BangTohirr",
+    category: "free",
+    label: "Free",
+    badge: "FREE",
+    speed: "Langsung Download",
+    price: "Gratis",
+    hasVariants: false,
+    tags: [],
+    downloadUrl: "https://sub2unlock.com/0vl6SN",
+    image: "assets/origo/crack.png",
+    desc: "Mod Freefire Android dengan banyak menu, yang di crack oleh bang tohirr"
+  },
+
+  {
+    id: 4,
+    code: "04",
+    title: "Grafik minecraft all gpu",
+    category: "free",
+    label: "Free",
+    badge: "FREE",
+    speed: "Langsung Download",
+    price: "Gratis",
+    hasVariants: false,
+    tags: [],
+    downloadUrl: "https://www.mediafire.com/file/habonoum0awgxjf/GRAFIK_MC_DESEMBER_BY_%2540frbyannqt.zip/file",
+    image: "assets/products/mc.png",
+    desc: "Beberapa Tools optimizer untuk optimisasi pc kamu! (gunakan christitus tools terlebih dahulu)"
+  },
+
+  {
+    id: 5,
+    code: "05",
+    title: "Optimizer tools",
+    category: "free",
+    label: "Free",
+    badge: "FREE",
+    speed: "Langsung Download",
+    price: "Gratis",
+    hasVariants: false,
+    tags: [],
+    downloadUrl: "https://www.mediafire.com/file/q9dstmfrq0wxdub/Free_Optimizer.7z/file",
+    image: "assets/products/optimizer.png",
+    desc: "Beberapa Tools optimizer untuk optimisasi pc kamu! (gunakan christitus tools terlebih dahulu)"
+  },
+
+  {
+    id: 6,
+    code: "06",
+    title: "Origo Remote Panel",
+    category: "paid",
+    label: "Paid",
+    badge: "PAID",
+    speed: "Instant",
+    price: "TIDAK DIJUAL LAGI",
+    hasVariants: true,
+    tags: ["Windows10", "Lifetime", "Windows11", "7days Trial"],
+    image: "assets/products/OrigoPanelhd.png",
+    desc: "Panel remote dengan fitur untuk keperluan aim Freefire mu."
   }
 ];
