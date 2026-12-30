@@ -24,7 +24,7 @@ const CATALOG = [
     price: "Mulai Rp 7.000",
     hasVariants: true,
     tags: ["LifeTimme", "7days", "14days", "30days"],
-    image: "assets/origo/streamm.png",
+    image: "assets/origo/strim.png",
     desc: "Stream panel External dengan tecnology hiding procces untuk kebutuhan aim freefire mu!"
   },
 
