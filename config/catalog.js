@@ -21,7 +21,7 @@ const CATALOG = [
     label: "Paid",
     badge: "PAID",
     speed: "Instant",
-    price: "Mulai Rp 7.000",
+    price: "Mulai Rp 1.500",
     hasVariants: true,
     tags: ["LifeTimme", "7days", "14days", "30days"],
     image: "assets/origo/strim.png",
