@@ -24,7 +24,7 @@ const CATALOG = [
     price: "Mulai Rp 1.500",
     hasVariants: true,
     tags: ["LifeTimme", "7days", "14days", "30days"],
-    image: "assets/origo/strim.png",
+    image: "assets/products/strim.png",
     desc: "Stream panel External dengan tecnology hiding procces untuk kebutuhan aim freefire mu!"
   },
 
@@ -40,7 +40,7 @@ const CATALOG = [
     hasVariants: false,
     tags: [],
     downloadUrl: "https://sub2unlock.com/Gp0Mqo",
-    image: "assets/origo/xmod.png",
+    image: "assets/products/xmod.png",
     desc: "Mod menu ml dengan banyak menu di dalamnya, termasuk fitur unclock skinn dan auto aim. versi crack yaa"
   },
 
@@ -56,7 +56,7 @@ const CATALOG = [
     hasVariants: false,
     tags: [],
     downloadUrl: "https://sub2unlock.com/0vl6SN",
-    image: "assets/origo/crack.png",
+    image: "assets/products/crack.png",
     desc: "Mod Freefire Android dengan banyak menu, yang di crack oleh bang tohirr"
   },
 
@@ -95,15 +95,16 @@ const CATALOG = [
   {
     id: 6,
     code: "06",
-    title: "Origo Remote Panel",
-    category: "paid",
-    label: "Paid",
-    badge: "PAID",
-    speed: "Instant",
-    price: "TIDAK DIJUAL LAGI",
+    title: "Origo Free Version Panel",
+    category: "free",
+    label: "Free",
+    badge: "FREE",
+    speed: "Langsung Download",
+    price: "Gratis",
     hasVariants: true,
-    tags: ["Windows10", "Lifetime", "Windows11", "7days Trial"],
-    image: "assets/products/OrigoPanelhd.png",
-    desc: "Panel remote dengan fitur untuk keperluan aim Freefire mu."
+    tags: ["Windows10", "winxp (wkwk)", "Windows11"],
+    downloadUrl: "https://sub2unlock.com/wqKtqx",
+    image: "assets/products/O",
+    desc: "Panel bansos dari admin, safe harusnya (harusnya) tes di akun kecil dulu wkwk"
   }
 ];
