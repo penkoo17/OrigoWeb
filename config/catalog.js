@@ -104,7 +104,7 @@ const CATALOG = [
     hasVariants: true,
     tags: ["Windows10", "winxp (wkwk)", "Windows11"],
     downloadUrl: "https://sub2unlock.com/wqKtqx",
-    image: "assets/products/O",
+    image: "assets/products/derag.png",
     desc: "Panel bansos dari admin, safe harusnya (harusnya) tes di akun kecil dulu wkwk"
   }
 ];
